@@ -56,9 +56,6 @@
 .pj-ankur{--bgc:#FDFBF5;--ink2:#1E2D25;--acc:#1D723E}
 .pj-ankur .pj-vis{background:repeating-linear-gradient(180deg,transparent 0 35px,#ECE7D9 35px 36px)}
 .pj-ankur .pj-vis::before{content:"";position:absolute;top:0;bottom:0;left:5%;width:2px;background:#E9A8A0}
-.pj-sprout{position:absolute;right:8%;bottom:0;height:78%;transition:transform .8s var(--ease-out);transform-origin:50% 100%}
-.pj-sprout path{fill:none;stroke:#1D723E;stroke-width:7;stroke-linecap:round}.pj-sprout .lf{fill:#1D723E;stroke:none}.pj-sprout .soil{stroke:#1E2D25;stroke-width:5}
-.pj-ankur .pj-in:hover .pj-sprout{transform:scale(1.06) rotate(-2deg)}
 .pj-greggs{--bgc:#00558F;--ink2:#FFFFFF;--acc:#FDC72F}
 .pj-greggs .pj-word{color:#FDC72F}
 .pj-greggs .pj-vis img{position:absolute;right:12%;bottom:-6%;width:44%;rotate:6deg;border-radius:10px;box-shadow:0 40px 60px -24px rgba(0,0,0,.6);transition:transform .8s var(--ease-out)}
@@ -228,7 +225,16 @@
 .cred{margin-top:clamp(14px,2vh,22px);font-size:clamp(15px,1.25vw,19px);line-height:1.4;color:var(--muted)}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:18px 0 0;font-size:17px}
 footer .mail{margin:0}
-.copy{min-height:36px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px/1 var(--body);cursor:pointer}
-.copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .playground{padding-bottom:clamp(40px,6vw,80px)}.playground .sub-h{margin-top:0}
 .pg-note{color:var(--muted);margin:-8px 0 22px}
+
+/* ORRIRI and Angry Toast panels */
+.pj-orirri{--bgc:#17402E;--ink2:#F6EDDF;--acc:#D9AD8C}
+.pj-orirri .pj-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pj-toast{--bgc:#8E1B22;--ink2:#FFF8DC;--acc:#F6E58C}
+.pj-toast .pj-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;transition:transform .8s var(--ease-out)}
+.pj-toast .pj-in:hover .pj-vis img{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.pj-toast .pj-vis img{transition:none}}
+.pj-ankur .pj-vis img{position:absolute;right:7%;bottom:-9%;width:42%;height:auto;rotate:-4deg;border-radius:12px;border:1px solid #D9D3C2;box-shadow:0 40px 60px -28px rgba(30,45,37,.5);transition:transform .8s var(--ease-out)}
+.pj-ankur .pj-in:hover .pj-vis img{transform:translateY(-4%) rotate(3deg)}
+@media (prefers-reduced-motion:reduce){.pj-ankur .pj-vis img{transition:none}}

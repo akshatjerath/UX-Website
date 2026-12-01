@@ -1,0 +1,131 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "orirri.html"
+        ],
+        "createdAt": "2026-12-01T14:20:28.105Z",
+        "reason": "Agent triage: .csp section gives block padding from case.css; gauge bottom border is an axis line"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "orirri.html"
+        ],
+        "createdAt": "2026-12-01T14:20:28.181Z",
+        "reason": "Agent triage: page has no .marq element; rule lives in shared case.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "angry-toast.html"
+        ],
+        "createdAt": "2026-12-01T14:20:28.254Z",
+        "reason": "Agent triage: .csp section gives block padding from case.css; gauge bottom border is an axis line"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "angry-toast.html"
+        ],
+        "createdAt": "2026-12-01T14:20:28.333Z",
+        "reason": "Agent triage: page has no .marq element; rule lives in shared case.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "ankur.html"
+        ],
+        "createdAt": "2026-12-01T14:20:28.394Z",
+        "reason": "Agent triage: .csp section gives block padding from case.css; gauge bottom border is an axis line"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "ankur.html"
+        ],
+        "createdAt": "2026-12-01T14:20:28.459Z",
+        "reason": "Agent triage: page has no .marq element; rule lives in shared case.css"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "ankur.html"
+        ],
+        "createdAt": "2026-12-01T14:20:28.533Z",
+        "reason": "Agent triage: pre-existing colours matching the live Ankur app"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "orirri.html"
+        ],
+        "createdAt": "2026-12-01T15:35:51.394Z",
+        "reason": "user confirmed: task asked for cream #F6EDDF as the light theme base"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "ankur.new-backup.html"
+        ],
+        "createdAt": "2026-12-01T15:35:51.476Z",
+        "reason": "Agent triage: git-ignored backup copy, never published"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "ankur.new-backup.html"
+        ],
+        "createdAt": "2026-12-01T15:35:51.568Z",
+        "reason": "Agent triage: git-ignored backup copy, never published"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "ankur.new-backup.html"
+        ],
+        "createdAt": "2026-12-01T15:35:51.646Z",
+        "reason": "Agent triage: git-ignored backup copy, never published"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "angry-toast.css"
+        ],
+        "createdAt": "2026-12-01T16:11:41.284Z",
+        "reason": "Agent triage: thick top border draws a browser window frame around a screenshot"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-01T18:20:13.280Z",
+        "reason": "user confirmed: ORRIRI task prompt specifies Playfair Display plus Inter, as in the brand kit"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "angry-toast.html"
+        ],
+        "createdAt": "2026-12-01T18:44:43.523Z",
+        "reason": "Agent triage: light theme only; cream is the cafe's own sign and brand colour"
+      }
+    ]
+  }
+}

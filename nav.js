@@ -37,7 +37,7 @@
     let rest = null; // no link is "active" until a section of this page is in view
     const moveTo = (a, burst) => {
       tnav.querySelector(".goo").style.opacity = a ? 1 : 0;
-      if (!a) { links().forEach(x => x.classList.remove(here)); return; }
+      if (!a) { links().forEach(x => x.classList.remove("here")); return; }
       const aw = a.offsetWidth, al = a.offsetLeft; // read first, then write
       links().forEach(x => x.classList.toggle("here", x === a));
       pill.style.width = aw + "px"; pill.style.transform = `translateX(${al}px)`;
@@ -62,7 +62,7 @@
     addEventListener("resize", () => moveTo(rest, false));
   }
 
-  const PAGES = [["Home", "index.html"], ["SAVVY", "savvy.html"], ["Ankur", "ankur.html"], ["Greggs 2050", "greggs.html"], ["Critical Design", "critical-design.html"], ["About", "index.html#about"], ["Contact", "index.html#contact"]];
+  const PAGES = [["Home", "index.html"], ["SAVVY", "savvy.html"], ["Ankur", "ankur.html"], ["Greggs 2050", "greggs.html"], ["Critical Design", "critical-design.html"], ["ORRIRI 2030", "orirri.html"], ["Angry Toast", "angry-toast.html"], ["About", "index.html#about"], ["Contact", "index.html#contact"]];
   const SOCIAL = [["LinkedIn", "https://www.linkedin.com/in/akshat-jerath/"], ["Email", "mailto:akshatjeratth@gmail.com"]];
   const island = document.getElementById("island");
   if (!island) return;

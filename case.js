@@ -92,7 +92,11 @@
   // Smooth scrolling (Lenis). Off for anyone who asks for less motion.
   let lenis = null;
   if (!reduce && window.Lenis) window.lenis = lenis = new Lenis({autoRaf: true, anchors: {offset: -90}});
-  const goTo = el => lenis ? lenis.scrollTo(el, {offset: -90}) : el.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+  const goTo = el => {
+    const h = (el.closest("section") || el).querySelector("h2.words"); // a section reached by link shows its heading whole
+    if (h) h.classList.add("in", "jump");
+    return lenis ? lenis.scrollTo(el, {offset: -90}) : el.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+  };
 
   // Side nav: React Bits' Branched Menu (sections open into a trunk with a curved branch per item)
   // plus Line Sidebar's proximity effect (items near the cursor slide and brighten). Built from <section data-nav="Group|Label">.
@@ -252,14 +256,14 @@
   });
 
   // Corners: previous and next project, always one click away.
-  const ORDER = [["savvy.html", "SAVVY"], ["ankur.html", "Ankur"], ["greggs.html", "Greggs 2050"], ["critical-design.html", "Critical Design"]];
+  const ORDER = [["savvy.html", "SAVVY"], ["ankur.html", "Ankur"], ["greggs.html", "Greggs 2050"], ["critical-design.html", "Critical Design"], ["orirri.html", "ORRIRI 2030"], ["angry-toast.html", "Angry Toast"]];
   const page = location.pathname.split("/").pop().replace(/^savvy-(ios|android)\.html$/, "savvy.html");
   const here = ORDER.findIndex(([f]) => page === f);
   if (here >= 0){
     const HOME = ["index.html", "Home"], prev = ORDER[here - 1] || HOME, next = ORDER[here + 1] || ["index.html#about", "About"]; // the ends lead home, no wrap-around
     document.body.insertAdjacentHTML("beforeend", `<nav class="pn" aria-label="Other projects">
       <a class="pn-a prev" href="${prev[0]}"><span aria-hidden="true">←</span><span><small>Previous</small>${prev[1]}</span></a>
-      <span class="pn-count" aria-hidden="true">${String(here + 1).padStart(2, "0")} / 04</span>
+      <span class="pn-count" aria-hidden="true">${String(here + 1).padStart(2, "0")} / ${String(ORDER.length).padStart(2, "0")}</span>
       <a class="pn-a next" href="${next[0]}"><span><small>Next</small>${next[1]}</span><span aria-hidden="true">→</span></a></nav>`);
   }
 

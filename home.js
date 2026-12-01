@@ -36,14 +36,6 @@
   document.querySelectorAll("[data-mail]").forEach(m => {
     if (!ME.email) return;
     m.hidden = false; m.querySelector("a").textContent = ME.email;
-    const btn = m.querySelector(".copy"), st = m.querySelector("[role=status]");
-    btn.addEventListener("click", async () => {
-      let ok = true;
-      try { await navigator.clipboard.writeText(ME.email); } catch (e) { ok = false; }
-      st.textContent = ok ? "Email copied" : "Copy failed. Select the address and copy it.";
-      btn.textContent = ok ? "Copied" : "Copy email";
-      setTimeout(() => { btn.textContent = "Copy email"; st.textContent = ""; }, 2000);
-    });
   });
   if (!DRAFT) document.querySelectorAll("[data-draft]").forEach(e => e.remove());
   else document.documentElement.classList.add("draft");
