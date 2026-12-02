@@ -182,3 +182,24 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   --t-num:max(clamp(40px,32.7px + 1.86vw,48px),min(56px,33.7px + 1.74vw)); /* featured research number 40 / 48 / 56 */
   --t-contact:max(clamp(40px,25.5px + 3.72vw,56px),min(72px,27.5px + 3.48vw)); /* Get in touch 40 / 56 / 72 */
 }
+
+/* ===== round four ===== */
+/* shared body type scale: four steps (small, body, lead, large). Page rules map onto these. */
+:root{--fs-s:14px;--fs-b:var(--t-body);--fs-l:var(--t-intro);--fs-xl:var(--t-sub)}
+/* the top nav hides when you scroll down and returns when you scroll up (nav.js), so it never sits on text */
+.island{transition:transform .35s var(--ease),background-color .25s ease,color .25s ease}
+.island.away{transform:translate(-50%,calc(-100% - 28px))}
+/* the pill's label turns dark only once the pill has arrived, so a label is never half-hidden mid-slide */
+.island nav a{transition:color 0s}
+.island nav a.here,.island nav a:hover{transition:color 0s 300ms}
+@media (prefers-reduced-motion:reduce){.island{transition:none}.island nav a.here,.island nav a:hover{transition:none}}
+/* room under case studies so the previous/next bar never covers the last lines */
+body.csp{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+/* closing block on every case study */
+.lt{padding-block:var(--sec);border-top:1px solid color-mix(in srgb,var(--w-ink,var(--ink)) 14%,transparent)}
+.lt h2{font:700 var(--t-h2)/1.1 var(--display);letter-spacing:-0.015em}
+.lt-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.lt-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:160px;padding:12px 26px;border-radius:999px;border:1.5px solid var(--w-accent,var(--accent));background:var(--w-accent,var(--accent));color:var(--w-accent-ink,var(--accent-ink));font:700 var(--fs-b)/1 var(--body);text-decoration:none;transition:transform .2s var(--ease-out)}
+.lt-btns a.ghost{background:transparent;color:var(--w-accent,var(--accent))}
+.lt-btns a:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.lt-btns a{transition:none}}

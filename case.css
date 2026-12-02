@@ -1872,3 +1872,31 @@ body.csp.cs-toast{--w-bg:#8F2418;--w-ink:#FCEFCB;--w-muted:#F2DDB4;--w-accent:#F
 .cg-nav{display:flex;justify-content:center;gap:10px;margin:8px 0 0}
 .cg-nav button{min-width:44px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--w-ink);background:transparent;color:var(--w-ink);font:700 16px var(--body);cursor:pointer}
 .cg-nav button:hover{background:var(--w-ink);color:var(--w-bg)}
+
+/* ===== round four ===== */
+/* headings: a short timed reveal, never half-read */
+.words .w{transition:opacity 350ms var(--ease-out),translate 400ms var(--ease-out);transition-delay:calc(min(var(--w),8) * 30ms)}
+/* One shared body type scale (base.css: --fs-s 14, --fs-b 16-18, --fs-l 18-22, --fs-xl 22-26). Paragraph rules from every page map to these steps.
+   Display lines (big pull-quotes, 27px and up) are headings in all but tag, so they are not part of the scale. */
+.csp .idq p,.csp .lane-who,.csp .gsrc,.csp .mk-n{font-size:var(--fs-s)!important}
+.csp .more p,.csp .heard p,.csp .idc .role,.csp .tof-no,.csp .tof-yes,.csp .tof-why,.csp .sn-cap p,.csp .vs-table .s p,.csp .lesson p,.csp .fx .now,.csp .fx .then,.csp .rg-cap p,.csp .cd-steps li p,.csp .xt-holder,.csp .xt-say,.csp .cd-mini,.csp .pr-h{font-size:var(--fs-b)!important}
+.csp .desc,.csp .eq,.csp.at .lead,.csp .ticket-no{font-size:var(--fs-l)!important}
+/* nothing under 12px */
+.dr-io small,.pr-try small,.pcd-k{font-size:12px}
+/* links and tags keep AA contrast on each page's own background */
+.csp .lnk{color:var(--w-accent,var(--accent))}
+.csp .band .x-tag{color:inherit}
+/* overview tiles: an Outcome tile sits full width under the others */
+.fact-outcome{grid-column:1/-1}
+.facts-line .fact-outcome{background:color-mix(in srgb,var(--w-accent,var(--accent)) 10%,transparent)}
+.cs-savvy .facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cs-savvy .fact-go{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;border:0;background:none;padding:4px 0 0}
+.cs-savvy .fact-go>span{margin:0}
+/* platform links: secondary, not the loudest thing in the hero */
+.cs-savvy .fact-go .platform-pills{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;margin:0}
+.cs-savvy .fact-go .platform-pills a,.cs-savvy .fact-go .platform-pills a:not(.ghost){width:auto;flex:0 1 auto;padding:8px 16px;font-size:var(--fs-b);font-weight:600;background:transparent;color:var(--w-accent);border:1.5px solid color-mix(in srgb,var(--w-accent) 50%,transparent)}
+.cs-savvy .fact-go .platform-pills a:not(.ghost)::after{display:none}
+.cs-savvy .fact-go .platform-pills a:hover,.cs-savvy .fact-go .platform-pills a:focus-visible{background:var(--w-accent);color:var(--w-accent-ink);border-color:var(--w-accent)}
+/* key to the persona cards, and a type tag for brand and speculative work */
+.key-note{margin-top:12px;max-width:72ch}
+.type-tag{display:inline-block;margin-left:10px;padding:3px 10px;border:1.5px solid currentColor;border-radius:999px;font:600 13px/1.4 var(--body);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}

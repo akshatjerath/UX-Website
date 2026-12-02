@@ -96,4 +96,14 @@
   m.querySelectorAll("a").forEach(a => a.addEventListener("click", () => set(false)));
   addEventListener("keydown", e => { if (e.key === "Escape" && m.classList.contains("open")) set(false); });
   matchMedia("(min-width:721px)").addEventListener("change", e => { if (e.matches && m.classList.contains("open")) set(false); });
+
+  // Hide the pill when scrolling down, show it when scrolling up, so it never covers headings or text. It stays while the menu is open or focus is inside it.
+  let ly = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    if (island.classList.contains("sm-on") || island.matches(":focus-within")) { island.classList.remove("away"); ly = y; return; }
+    if (y > ly + 4 && y > 160) island.classList.add("away"); else if (y < ly - 4 || y < 160) island.classList.remove("away");
+    ly = y;
+  }, {passive: true});
+  island.addEventListener("focusin", () => island.classList.remove("away"));
 })();

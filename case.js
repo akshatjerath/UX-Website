@@ -240,9 +240,12 @@
     }, {threshold: .6}).observe(el);
   });
 
-  // Section headings rise word by word as they enter (the words stay real text for screen readers).
-  if (!reduce) document.querySelectorAll(".csp h2").forEach(h => {
+  // Section headings rise word by word as they enter. It is a short timed animation that starts the moment the heading is on screen,
+  // not tied to scroll, so a heading is fully readable almost at once. The words stay real text with real spaces, also across a line break.
+  document.querySelectorAll(".csp h2").forEach(h => {
     if (h.closest("[data-research]") || h.classList.contains("sr")) return;
+    h.querySelectorAll("br").forEach(br => br.after(" ")); // a line break must not glue two words together for screen readers
+    if (reduce) return;
     let n = 0;
     const wrap = node => [...node.childNodes].forEach(c => {
       if (c.nodeType === 3) {
@@ -252,7 +255,7 @@
       } else if (c.nodeType === 1 && c.tagName !== "BR") wrap(c);
     });
     wrap(h); h.classList.add("words");
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ o.disconnect(); h.classList.add("in"); } }, {rootMargin: "0px 0px -12% 0px"}).observe(h);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ o.disconnect(); h.classList.add("in"); } }).observe(h);
   });
 
   // Corners: previous and next project, always one click away.
@@ -263,7 +266,7 @@
     const HOME = ["index.html", "Home"], prev = ORDER[here - 1] || HOME, next = ORDER[here + 1] || ["index.html#about", "About"]; // the ends lead home, no wrap-around
     document.body.insertAdjacentHTML("beforeend", `<nav class="pn" aria-label="Other projects">
       <a class="pn-a prev" href="${prev[0]}"><span aria-hidden="true">←</span><span><small>Previous</small>${prev[1]}</span></a>
-      <span class="pn-count" aria-hidden="true">${String(here + 1).padStart(2, "0")} / ${String(ORDER.length).padStart(2, "0")}</span>
+      <span class="pn-count">Project ${here + 1} of ${ORDER.length}</span>
       <a class="pn-a next" href="${next[0]}"><span><small>Next</small>${next[1]}</span><span aria-hidden="true">→</span></a></nav>`);
   }
 

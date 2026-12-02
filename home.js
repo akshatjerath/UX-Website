@@ -198,7 +198,7 @@
     let snake = false, tlLen = 1, tlDraw = null;
     const tlLayout = () => {
       if (!tl) return;
-      snake = tl.clientWidth >= 520;
+      snake = false; // one straight line, newest first
       tl.classList.toggle("snake", snake);
       tl.querySelector(".tl-svg")?.remove();
       if (!snake) return;
@@ -253,45 +253,6 @@
       c.addEventListener("pointerleave", () => { c.classList.remove("live"); c.style.cssText = ""; });
     });
 
-  });
-
-  task(() => {
-    /* ---------- Logo Loop: a second copy of the list makes the scroll seamless ---------- */
-    document.querySelectorAll("[data-logo-loop] .loop-track").forEach(ul => {
-      if (RM) return;
-      [...ul.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); ul.appendChild(c); });
-    });
-
-  });
-
-  task(() => {
-    /* ---------- Folder Float (Skills): hover, keyboard focus or tap opens a folder and its notes spring out.
-       On touch and with reduced motion every folder starts open, so the skills show with no interaction. ---------- */
-    const folds = [...document.querySelectorAll(".fold")];
-    const always = matchMedia("(hover: none), (prefers-reduced-motion: reduce)");
-    const set = (f, o) => { f.classList.toggle("open", o); f.querySelector(".f-btn").setAttribute("aria-expanded", String(o)); };
-    folds.forEach(f => {
-      const notes = [...f.querySelectorAll(".f-notes li")], b = f.querySelector(".f-btn");
-      let pt = ""; // last pointer type: a tap also focuses the button on some phones, so only mouse and keyboard focus may open it
-      notes.forEach((li, i) => {
-        const side = i % 2 ? 1 : -1; // one note per row, nudged left and right like loose paper
-        li.style.setProperty("--x", side * (10 + (i % 3) * 6) + "px");
-        li.style.setProperty("--k", notes.length - 1 - i);
-        li.style.setProperty("--r", side * (1.5 + (i % 3)) + "deg");
-      });
-      b.addEventListener("pointerdown", e => { pt = e.pointerType; });
-      b.addEventListener("keydown", () => { pt = ""; });
-      f.addEventListener("pointerenter", e => { if (!always.matches && e.pointerType === "mouse") set(f, true); });
-      // the pointer leaving closes the folder only when keyboard focus is not inside it
-      f.addEventListener("pointerleave", e => { if (!always.matches && e.pointerType === "mouse" && !f.querySelector(":focus-visible")) set(f, false); });
-      b.addEventListener("focus", () => { if (!always.matches && pt !== "touch" && pt !== "pen" && b.matches(":focus-visible")) set(f, true); });
-      b.addEventListener("blur", () => { if (!always.matches) set(f, false); }); // tabbing to the next folder closes this one
-      b.addEventListener("click", () => { if (!always.matches && pt !== "mouse") set(f, !f.classList.contains("open")); });
-    });
-    // a tap anywhere else closes a folder opened by touch
-    document.addEventListener("pointerdown", e => { if (!always.matches && e.pointerType !== "mouse") folds.forEach(f => { if (!f.contains(e.target)) set(f, false); }); });
-    const sync = () => folds.forEach(f => set(f, always.matches));
-    always.addEventListener("change", sync); if (always.matches) sync();
   });
 
   requestAnimationFrame(() => setTimeout(runTasks, 0));
