@@ -17,6 +17,7 @@
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="case.css">
+<link rel="canonical" href="https://akshatjerath.github.io/UX-Website/savvy.html">
 </head>
 <body class="csp cs-savvy">
 <a class="skip" href="#main">Skip to the case study</a>
@@ -87,14 +88,13 @@
       <div class="fact"><span>Team</span><b>Solo</b></div>
       <div class="fact"><span>Timeline</span><b>Jun to Oct 2026</b></div>
       <div class="fact status"><span>Status</span><b>Concept. Not tested with users yet</b></div>
-      <div class="fact fact-outcome"><span>Outcome</span><b>Concept, not yet tested with users. [TODO: one-line result]</b></div>
       <div class="fact fact-go"><span>Platform</span><div class="platform-links platform-pills"><a href="savvy-ios.html" data-magnet>See the iOS design <i aria-hidden="true">→</i></a><a href="savvy-android.html" data-magnet>See the Android design <i aria-hidden="true">→</i></a></div></div>
     </div>
   </div>
 </section>
 
 <!-- 2b. CONCEPT FILM: the moment SAVVY is for -->
-<section style="padding-top:0" aria-labelledby="t-vid" data-nav="Intro|The film">
+<section style="padding-top:0" aria-labelledby="t-vid" data-nav="Intro|The film" data-scroll-expand>
   <div class="wrap film">
     <div class="film-v rv">
       <video data-lazy muted loop playsinline controls preload="none" poster="img/savvy-film-poster.webp" aria-label="Concept film, seen from above: four friends finish dinner, the bill arrives, and one of them holds up SAVVY showing ₹1,450 as the best price.">
@@ -404,37 +404,6 @@
   <div class="wrap">
     <h2 id="t-ans" class="sr">The answer screen</h2>
     <div data-spot></div>
-  </div>
-</section>
-
-<!-- 19. WHAT'S NEXT -->
-<section aria-labelledby="t-next" data-nav="Next|Test plan">
-  <div class="wrap">
-    <div class="head split">
-      <div><span class="eyebrow">Status and next step</span><h2 id="t-next">I haven't tested it yet,<br>so here is my plan.</h2></div>
-      <p class="sub">The design follows from research, but nobody has used it yet. The ₹550 on these screens is a made-up example from the prototype.</p>
-    </div>
-    <div class="plan">
-      <div class="task rv">
-        <span class="eyebrow">The task I'll give people</span>
-        <q>You have a ₹2,000 bill at a restaurant you know. Which option costs you least tonight, and why?</q>
-        <div class="measure"><span>Did they finish?</span><span>Critical errors</span><span>Time taken</span><span>How sure they felt</span><span>What they misread</span></div>
-      </div>
-      <div class="rv">
-        <h3>Still to prove</h3>
-        <ul class="ticks2" style="margin-top:16px">
-          <li>Night theme against day theme</li>
-          <li>Does one Book / Pay toggle help, or hide two different jobs?</li>
-          <li>How often people don't show up for a booking</li>
-          <li>Whether anyone wants a membership</li>
-        </ul>
-      </div>
-      <div class="rv">
-        <h3>The hard constraint</h3>
-        <p class="dim" style="margin-top:16px">The prototype uses sample prices. A live version would need data from Swiggy, Zomato, District and Eazy Diner, which they don't share. None of the apps offer an offer-data API, and hand-offs into them can be restricted. A real SAVVY needs a data source and a way to mark offers that have gone stale.</p>
-      </div>
-      <div class="slot2" data-draft style="grid-column:1/-1"><b>Add: your reflection in 2 or 3 lines.</b> What surprised you, one assumption you no longer trust, one decision you'd reconsider.</div>
-    </div>
   </div>
 </section>
 

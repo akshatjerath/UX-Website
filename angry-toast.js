@@ -18,3 +18,14 @@
   });
   show(0);
 })();
+
+// Live demo: the two frames load only when asked. Without this script the link opens the app in a new tab.
+(() => {
+  const d = document.querySelector("[data-demo]");
+  if (!d) return;
+  const go = d.querySelector(".demo-go"), stage = d.querySelector(".demo-stage");
+  go.addEventListener("click", () => {
+    stage.hidden = false; d.querySelectorAll("iframe[data-src]").forEach(f => { f.src = f.dataset.src; });
+    go.hidden = true;
+  });
+})();

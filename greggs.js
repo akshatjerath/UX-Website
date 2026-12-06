@@ -13,7 +13,7 @@
     root.innerHTML = '<div class="ring-stage"><div class="ring-track"></div></div>';
     const stage = root.firstChild, track = stage.firstChild;
     items.forEach(it => { it.classList.add("ring-item"); track.appendChild(it); });
-    let cur = 0, wheel = false, held = false, seen = false, timer = 0;
+    let cur = 0, wheel = false, held = false, seen = false, timer = 0, first = true;
     const was = items.map(() => 0);
 
     const rel = i => { const d = (((i - cur) % n) + n) % n; return d > n / 2 ? d - n : d; }; // -2..3 for six cards
@@ -39,11 +39,11 @@
       stage.style.height = tallest + 230 + "px";
       place(true);
     };
-    const tick = () => { clearTimeout(timer); if (wheel && !held && seen) timer = setTimeout(() => { cur = (cur + 1) % n; place(false); tick(); }, 3500); };
+    const tick = () => { clearTimeout(timer); if (wheel && !held && seen) timer = setTimeout(() => { first = false; cur = (cur + 1) % n; place(false); tick(); }, first ? 1200 : 3500); };
 
     root.addEventListener("mouseenter", () => { held = true; tick(); }); root.addEventListener("mouseleave", () => { held = false; tick(); });
     root.addEventListener("focusin", () => { held = true; tick(); }); root.addEventListener("focusout", () => { held = false; tick(); });
-    new IntersectionObserver(es => { seen = es[0].isIntersecting; tick(); }, {threshold: .35}).observe(root); // only turn while it's on screen
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; tick(); }, {threshold: .15}).observe(root); // only turn while it's on screen
     wide.addEventListener("change", layout);
     let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (wheel) layout(); }, 120); });
     track.tabIndex = 0; // the row scrolls on phones, so it takes keyboard focus

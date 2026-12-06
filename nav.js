@@ -62,7 +62,7 @@
     addEventListener("resize", () => moveTo(rest, false));
   }
 
-  const PAGES = [["Home", "index.html"], ["SAVVY", "savvy.html"], ["Ankur", "ankur.html"], ["Greggs 2050", "greggs.html"], ["Critical Design", "critical-design.html"], ["ORRIRI 2030", "orirri.html"], ["Angry Toast", "angry-toast.html"], ["About", "index.html#about"], ["Contact", "index.html#contact"]];
+  const PAGES = [["Home", "index.html"], ["Ankur", "ankur.html"], ["Angry Toast", "angry-toast.html"], ["SAVVY", "savvy.html"], ["Critical Design", "critical-design.html"], ["Greggs 2050", "greggs.html"], ["ORRIRI 2030", "orirri.html"], ["About", "index.html#about"], ["Contact", "index.html#contact"]];
   const SOCIAL = [["LinkedIn", "https://www.linkedin.com/in/akshat-jerath/"], ["Email", "mailto:akshatjeratth@gmail.com"]];
   const island = document.getElementById("island");
   if (!island) return;
