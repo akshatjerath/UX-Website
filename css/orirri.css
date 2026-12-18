@@ -93,7 +93,7 @@ body.csp.orriri{
 .orriri .mc-all .mc{grid-template-columns:minmax(0,1fr);align-content:start;margin:0;gap:16px;padding:20px;border-radius:34px}
 .mc-all .mc figure{order:-1}.mc-all .mc img{aspect-ratio:4/3;object-fit:cover}
 .orriri .light-h{margin-top:48px;font-size:clamp(26px,3vw,34px)}
-body.csp.orriri{--w-bg:#2A1710;--w-panel:#1C0F0A;--w-line:#D9AD8C55;--veil:rgba(30,16,10,.8);background-color:var(--w-bg);background-image:linear-gradient(var(--veil),var(--veil)),url(img/orirri/bg.webp);background-size:auto,cover;background-position:0 0,50% var(--bgy,0%);background-attachment:scroll,fixed;background-repeat:no-repeat}
+body.csp.orriri{--w-bg:#2A1710;--w-panel:#1C0F0A;--w-line:#D9AD8C55;--veil:rgba(30,16,10,.8);background-color:var(--w-bg);background-image:linear-gradient(var(--veil),var(--veil)),url(../img/orirri/bg.webp);background-size:auto,cover;background-position:0 0,50% var(--bgy,0%);background-attachment:scroll,fixed;background-repeat:no-repeat}
 /* the picture drifts as you scroll (orirri.js sets --bgy); day mode lets it show through */
 :root[data-theme="light"] body.csp.orriri{--veil:rgba(251,235,216,.28)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body.csp.orriri{--veil:rgba(251,235,216,.28)}}

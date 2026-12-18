@@ -15,7 +15,7 @@ const $ = id => document.getElementById(id);
 
 /* ===== YOUR DETAILS. Empty fields stay hidden. ===== */
 const ME = {
-  cv: "assets/Akshat_Jerath_CV.pdf",   // your UX CV; empty hides every CV button
+  cv: "docs/akshat-jerath-cv.pdf",   // your UX CV; empty hides every CV button
   email: "akshatjeratth@gmail.com",     // as listed on akshatjerath.com
   linkedin: "https://www.linkedin.com/in/akshat-jerath/",
   seeking: ""   // left empty on purpose: the home page no longer shows an "open to roles" line

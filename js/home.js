@@ -43,7 +43,7 @@
   /* ---------- smooth scroll: fine pointers only, never with reduced motion; the library loads and starts when the browser is idle ---------- */
   if (!RM && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => {
-      const s = document.createElement("script"); s.src = "vendor/lenis.min.js";
+      const s = document.createElement("script"); s.src = "js/lenis.min.js";
       s.onload = () => { window.lenis = new Lenis({autoRaf: true, lerp: .085, anchors: {offset: -20}}); };
       document.head.appendChild(s);
     }, {timeout: 3000});

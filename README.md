@@ -12,7 +12,7 @@ Akshat Jerath's UX/UI portfolio: a home page and four case studies (SAVVY, Ankur
 | `case.css` / `case.js` / `case-widgets.js` | Case-study styles, motion, side nav, prev/next, and the widgets built from `content.js` | Rarely |
 | `nav.js` | The top nav on every page: the gooey pill and the phone menu (its links are at the top of the file) | You add a page |
 | `greggs.js` | The Greggs 2050 menu carousel | Rarely |
-| `MOTION.md` | What moves, how fast, and why | You change an animation |
+| `docs/notes/motion.md` | What moves, how fast, and why | You change an animation |
 | `img/`, `assets/fonts/`, `vendor/` | Images and video; self-hosted fonts (OFL); Lenis smooth scroll (MIT) | You add or swap an image |
 
 ## Run it
@@ -35,7 +35,7 @@ GitHub Pages serves the repository as it is (`akshatjerath.github.io/UX-Website/
 
 Anything still missing shows as a dashed "Add:" note on your own computer and in previews, and is hidden on the live site (github.io or akshatjerath.com). Add `?draft` to a live address to see them.
 
-1. **Your CV.** Put your UX CV in `assets/` and set `ME.cv` at the top of `content.js` (for example `"assets/Akshat_Jerath_CV.pdf"`). The CV buttons stay hidden until then.
+1. **Your CV.** Put your UX CV in `docs/` and set `ME.cv` at the top of `content.js` (for example `"docs/akshat-jerath-cv.pdf"`). The CV buttons stay hidden until then.
 2. **Email and LinkedIn** are in `ME` too (taken from akshatjerath.com). The phone menu has its own copy at the top of `nav.js`.
 3. **Phone screens** are WebP exports from Figma.
 
@@ -44,5 +44,5 @@ Anything still missing shows as a dashed "Add:" note on your own computer and in
 - Dark first, with a light theme on the home page. The toggle remembers the choice. Each case study has its own colours (Ankur uses the live app's cream and green).
 - One self-hosted OFL family, Barlow Semi Condensed, for display, text and small labels (Bahnschrift, then the system sans-serif, as fallback). Small extra files only carry the rupee sign.
 - Home: letters of your name turn into dashed outlines one by one, the line under it types, the Agent mesh fills the hero (a network of neurons handing a task through interview, synthesis, flow, prototype, test and decide, then back; the pointer stimulates it and a click sets off a burst), project panels stack as you scroll, the profile card tilts, the timeline draws itself, the software list (Figma, Miro, MS Office, AI Tools, Framer, GitHub, Jira, Perforce, Unreal Engine, CAD, Google Forms) scrolls past in its own colours, skills sit in four Folder Float folders (hover, focus or tap opens one and its skills spring out as notes), and the main buttons have a light running round the edge. All written by hand after React Bits components (MIT + Commons Clause: fine for a portfolio, not for reselling the code). Tool logos come from Iconify/simple-icons, svg-logos and Lobe Icons.
-- Case studies: side nav from 1200px wide, prev/next in the corners, a phone menu below 720px, diagrams built from data, scroll-linked motion. Details in `MOTION.md`.
+- Case studies: side nav from 1200px wide, prev/next in the corners, a phone menu below 720px, diagrams built from data, scroll-linked motion. Details in `docs/notes/motion.md`.
 - Respects `prefers-reduced-motion`: everything shows its finished state.
