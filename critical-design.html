@@ -21,6 +21,7 @@
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="cd-eco.css">
 <link rel="canonical" href="https://akshatjerath.github.io/UX-Website/critical-design.html">
 </head>
 <body class="csp cdp">
@@ -70,10 +71,29 @@
   </div>
 </section>
 
+<svg class="eco-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<symbol id="eco-plan-today" viewBox="0 0 400 280"><rect x="10" y="10" width="380" height="260" class="p-wall"/><path d="M180 10V160M10 160H390M110 160V270M180 80H390" class="p-line"/>
+<text x="95" y="92" class="p-t">Bedroom</text><text x="285" y="52" class="p-t">Kitchen</text><text x="285" y="118" class="p-t">Dining</text><text x="60" y="220" class="p-t">Bath</text><text x="250" y="220" class="p-t">Living</text></symbol>
+<symbol id="eco-plan-2043" viewBox="0 0 400 280"><rect x="10" y="10" width="380" height="260" class="p-wall"/><path d="M110 160H10M110 160V270" class="p-line"/><rect x="290" y="24" width="86" height="110" class="p-box"/><rect x="190" y="254" width="70" height="12" class="p-box"/>
+<text x="200" y="104" class="p-t">One room does everything</text><text x="200" y="128" class="p-s">sleep · study · eat</text><text x="333" y="82" class="p-s">Ration</text><text x="333" y="98" class="p-s">shelves</text><text x="60" y="220" class="p-t">Bath</text><text x="225" y="246" class="p-s">Scanner slot</text></symbol></defs></svg>
+<section class="eco eco-a" aria-labelledby="t-eco-a" data-nav="Problem|Role and summary">
+  <div class="wrap">
+    <h2 id="t-eco-a" class="sr">Role and summary</h2>
+    <p class="eco-role"><b>My role</b> <span class="eco-todo">[[AJ: role line]]</span></p>
+    <dl class="eco-sum">
+      <div><dt>Problem</dt><dd>Food reaches us through systems that a few companies can come to control.</dd></div>
+      <div><dt>Decisions</dt><dd>We aimed at 2039, the year we say no, and showed 2043 as the future to avoid.</dd></div>
+      <div><dt>Outcome</dt><dd>A 2043 world-building brief, and a map of what changes when food becomes a block.</dd></div>
+    </dl>
+    <button type="button" class="eco-realbtn" id="eco-real" aria-pressed="false" hidden>Show what&rsquo;s real</button>
+    <p class="eco-key"><span class="eco-chip real">Real</span> sourced <span class="eco-chip made">Made up</span> scenario content</p>
+  </div>
+</section>
+
 <section aria-labelledby="t-prob" data-nav="Problem|The problem">
   <div class="wrap two">
-    <div class="bigloss"><p class="eyebrow">The problem</p><h2 id="t-prob" class="sr">The problem</h2><b>₹31,000 cr</b><p>of fruit and vegetables lost in India every year. Most of that loss comes from distance.</p><small>Source: ICAR-CIPHET, 2015</small></div>
-    <div class="bars rv"><div class="bar"><b style="font-size:clamp(44px,5vw,72px)">About 2%</b><p>of India's fruit and vegetables get processed.</p><div class="track2" aria-hidden="true"><div class="fill" style="--v:2%"></div></div><small>Source: design brief</small><p class="note" data-draft>Add: the original source for 2%.</p></div></div>
+    <div class="bigloss" data-kind="real"><p class="eyebrow">The problem</p><h2 id="t-prob" class="sr">The problem</h2><b>₹31,000 cr</b><p>of fruit and vegetables lost in India every year. Most of that loss comes from distance.</p><small>Source: ICAR-CIPHET, 2015</small></div>
+    <div class="bars rv" data-kind="real"><div class="bar"><b style="font-size:clamp(44px,5vw,72px)">About 2%</b><p>of India's fruit and vegetables get processed.</p><div class="track2" aria-hidden="true"><div class="fill" style="--v:2%"></div></div><small>Source: design brief · <span class="eco-todo">source pending</span></small><!-- TODO: add the original source for 2%. --></div></div>
   </div>
 </section>
 
@@ -604,6 +624,136 @@
   </div>
 </section>
 
+<!-- ===== Ecosystem block (C to I) ===== -->
+<section class="eco" aria-labelledby="t-eco-c" data-nav="Ecosystem|The offer, 2039">
+  <div class="wrap">
+    <div class="head split">
+      <div><p class="eyebrow">Ecosystem, step in at 2039</p><h2 id="t-eco-c" class="rv eco-h">The offer, 2039.</h2></div>
+      <p class="sub">2039 is the year we step in and say no. This is what is on offer: NUTRICELL food in three forms. VITA (block) · CUBIX (cartridge) · RUSH (strips)</p>
+    </div>
+    <div class="eco-offer">
+      <figure class="eco-fig eco-f-products" data-kind="madeup"><div class="eco-fw"><div class="eco-frame " style="--ar:1200/800"><span class="eco-ph" aria-hidden="true">img/cd/2039-products.webp</span><img src="img/cd/2039-products.webp" width="1200" height="800" alt="The three NUTRICELL food forms: blocks, pink jelly cubes and thin pink strips on a ceramic table." loading="lazy" decoding="async"><button type="button" class="eco-pin" data-pin="1" aria-expanded="false" aria-controls="eco-note-1"><span class="sr">Decision note </span>1</button></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><figcaption>Food in three forms.</figcaption></figure>
+      <figure class="eco-fig eco-f-pilot" data-kind="madeup"><div class="eco-fw"><div class="eco-frame " style="--ar:1198/1313"><span class="eco-ph" aria-hidden="true">img/cd/2039-pilot.webp</span><img src="img/cd/2039-pilot.webp" width="1198" height="1313" alt="A worker in a NUTRICELL cap hands a pilot kit bag across a counter in a bright 2039 pilot-programme lobby." loading="lazy" decoding="async" style="object-position:50% 30%"><button type="button" class="eco-pin" data-pin="2" aria-expanded="false" aria-controls="eco-note-2"><span class="sr">Decision note </span>2</button></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><figcaption>A pilot kit handed across a counter.</figcaption></figure>
+      <figure class="eco-fig eco-f-home" data-kind="madeup"><div class="eco-fw"><div class="eco-frame " style="--ar:1200/850"><span class="eco-ph" aria-hidden="true">img/cd/2039-home.webp</span><img src="img/cd/2039-home.webp" width="1200" height="850" alt="A bright 2039 living room with lit shelves of storage boxes, a floating desk with a holographic screen, a window seat, a yoga mat and plants, and no kitchen." loading="lazy" decoding="async"><div class="eco-kitchen" data-kind="madeup"><b>Where the kitchen used to be</b><span>Now: study, reading, exercise</span><i class="eco-mu">Made up</i></div><button type="button" class="eco-pin" data-pin="3" aria-expanded="false" aria-controls="eco-note-3"><span class="sr">Decision note </span>3</button></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><figcaption>A home with no kitchen.</figcaption></figure>
+    </div>
+    <ol class="eco-notes">
+      <li id="eco-note-1" data-pin-note="1" data-kind="madeup">Faculty called the first version too safe, so we showed 2043 first and explained 2039 as where we step in.</li>
+      <li id="eco-note-2" data-pin-note="2" data-kind="real">We had no photographs of 2043, so these images are AI concept renders.</li>
+      <li id="eco-note-3" data-pin-note="3" data-kind="madeup">We first planned to brace for this future. Then we changed direction.</li>
+    </ol>
+  </div>
+</section>
+<section class="eco band-eco" aria-labelledby="t-eco-d" data-nav="Ecosystem|Futures wheel">
+  <div class="wrap">
+    <div class="head split">
+      <div><p class="eyebrow">Ecosystem</p><h2 id="t-eco-d" class="rv eco-h">Then food changes everything.</h2></div>
+      <p class="sub">Change one thing, and seven areas of life move. Pick a node to see why, what happens in 2039, and what we want to avoid in 2043. <i class="eco-mu">Made up</i></p>
+    </div>
+    <div class="eco-wheelbox" data-kind="madeup">
+      <svg class="eco-wheel" viewBox="0 0 1000 620" role="group" aria-label="Futures wheel. Food becomes a block at the centre. Seven areas change around it: Home, Housing, Health, Jobs, Culture, Infrastructure and Failure. Select one to read what changes."><line x1="500" y1="310" x2="500" y2="80" class="eco-spoke"/><line x1="500" y1="310" x2="781" y2="167" class="eco-spoke"/><line x1="500" y1="310" x2="851" y2="361" class="eco-spoke"/><line x1="500" y1="310" x2="656" y2="517" class="eco-spoke"/><line x1="500" y1="310" x2="344" y2="517" class="eco-spoke"/><line x1="500" y1="310" x2="149" y2="361" class="eco-spoke"/><line x1="500" y1="310" x2="219" y2="167" class="eco-spoke"/><g class="eco-core"><ellipse cx="500" cy="310" rx="118" ry="62"/><text x="500" y="306" text-anchor="middle">Food becomes</text><text x="500" y="332" text-anchor="middle">a block</text></g><g class="eco-node" role="button" tabindex="0" aria-expanded="false" aria-controls="eco-panel" data-node="home" aria-label="Home"><rect x="412" y="50" width="176" height="60" rx="30"/><text x="500" y="87" text-anchor="middle">Home</text></g><g class="eco-node" role="button" tabindex="0" aria-expanded="false" aria-controls="eco-panel" data-node="housing" aria-label="Housing"><rect x="693" y="137" width="176" height="60" rx="30"/><text x="781" y="174" text-anchor="middle">Housing</text></g><g class="eco-node" role="button" tabindex="0" aria-expanded="false" aria-controls="eco-panel" data-node="health" aria-label="Health"><rect x="763" y="331" width="176" height="60" rx="30"/><text x="851" y="368" text-anchor="middle">Health</text></g><g class="eco-node" role="button" tabindex="0" aria-expanded="false" aria-controls="eco-panel" data-node="jobs" aria-label="Jobs"><rect x="568" y="487" width="176" height="60" rx="30"/><text x="656" y="524" text-anchor="middle">Jobs</text></g><g class="eco-node" role="button" tabindex="0" aria-expanded="false" aria-controls="eco-panel" data-node="culture" aria-label="Culture"><rect x="256" y="487" width="176" height="60" rx="30"/><text x="344" y="524" text-anchor="middle">Culture</text></g><g class="eco-node" role="button" tabindex="0" aria-expanded="false" aria-controls="eco-panel" data-node="infra" aria-label="Infrastructure"><rect x="61" y="331" width="176" height="60" rx="30"/><text x="149" y="368" text-anchor="middle">Infrastructure</text></g><g class="eco-node eco-bad" role="button" tabindex="0" aria-expanded="false" aria-controls="eco-panel" data-node="failure" aria-label="Failure"><rect x="131" y="137" width="176" height="60" rx="30"/><text x="219" y="174" text-anchor="middle">Failure</text></g></svg>
+      <div id="eco-panel" class="eco-panel" role="region" aria-live="polite" aria-label="Selected area" hidden></div>
+    </div>
+    <ol class="eco-wcards"><li class="eco-wcard" id="eco-w-home" data-kind="madeup"><h3>Home</h3><dl><div><dt>Because</dt><dd>food comes ready-made</dd></div><div><dt>Then, 2039</dt><dd>the kitchen becomes optional</dd></div><div class="eco-avoid"><dt>Then, 2043 (avoid)</dt><dd>the kitchen is gone; ration shelves take its place</dd></div></dl></li><li class="eco-wcard" id="eco-w-housing" data-kind="madeup"><h3>Housing</h3><dl><div><dt>Because</dt><dd>there is no kitchen to design around</dd></div><div><dt>Then, 2039</dt><dd>floor plans are redrawn for living and study</dd></div><div class="eco-avoid"><dt>Then, 2043 (avoid)</dt><dd>one room does everything</dd></div></dl></li><li class="eco-wcard" id="eco-w-health" data-kind="madeup"><h3>Health</h3><dl><div><dt>Because</dt><dd>every portion is measured</dd></div><div><dt>Then, 2039</dt><dd>nutrition joins routine care</dd></div><div class="eco-avoid"><dt>Then, 2043 (avoid)</dt><dd>your care depends on your account</dd></div></dl></li><li class="eco-wcard" id="eco-w-jobs" data-kind="madeup"><h3>Jobs</h3><dl><div><dt>Because</dt><dd>food is made in labs, not kitchens</dd></div><div><dt>Then, 2039</dt><dd>new roles appear, such as home retrofit consultants</dd></div><div class="eco-avoid"><dt>Then, 2043 (avoid)</dt><dd>the new roles sit inside the corporation</dd></div></dl></li><li class="eco-wcard" id="eco-w-culture" data-kind="madeup"><h3>Culture</h3><dl><div><dt>Because</dt><dd>nobody cooks daily</dd></div><div><dt>Then, 2039</dt><dd>family recipes lose their use</dd></div><div class="eco-avoid"><dt>Then, 2043 (avoid)</dt><dd>the recipe book becomes a keepsake</dd></div></dl></li><li class="eco-wcard" id="eco-w-infra" data-kind="madeup"><h3>Infrastructure</h3><dl><div><dt>Because</dt><dd>refill points replace markets</dd></div><div><dt>Then, 2039</dt><dd>new street businesses appear</dd></div><div class="eco-avoid"><dt>Then, 2043 (avoid)</dt><dd>one gated counter per street</dd></div></dl></li><li class="eco-wcard" id="eco-w-failure" data-kind="madeup"><h3>Failure</h3><dl><div><dt>Because</dt><dd>access runs through an account</dd></div><div><dt>Then, 2039</dt><dd class="eco-none">No 2039 face.</dd></div><div class="eco-avoid"><dt>Then, 2043 (avoid)</dt><dd>money and food together are still not a yes</dd></div></dl></li></ol>
+  </div>
+</section>
+<section class="eco" aria-labelledby="t-eco-e" data-nav="Ecosystem|2039 or 2043">
+  <div class="wrap">
+    <div class="head split">
+      <div><p class="eyebrow">Ecosystem</p><h2 id="t-eco-e" class="rv eco-h">Two futures, one slider.</h2></div>
+      <p class="sub">Drag the handle, or use the arrow keys on it.</p>
+    </div>
+    <div class="eco-cmps">
+      <div class="eco-cmp-wrap" data-kind="madeup">
+  <h3>Pilot handover vs refill point</h3>
+  <div class="eco-cmp" style="--ar:1198/1313;--pos:50%" data-cmp>
+    <div class="eco-side eco-l"><span class="eco-ph" aria-hidden="true">img/cd/2039-pilot.webp</span><img src="img/cd/2039-pilot.webp" width="1198" height="1313" alt="A worker in a NUTRICELL cap hands a pilot kit bag across a counter in a bright 2039 pilot-programme lobby." loading="lazy" decoding="async" style="object-position:50% 30%"><span class="eco-lab">2039, where we say no</span></div>
+    <div class="eco-side eco-r"><span class="eco-ph" aria-hidden="true">img/cd/2043-refill.webp</span><img src="img/cd/2043-refill.webp" width="1200" height="675" alt="People queue at a steel refill counter at dusk in 2043." loading="lazy" decoding="async" style="object-position:50% 30%"><span class="eco-lab">2043, the future to avoid</span></div>
+    <span class="eco-handle" aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label="Pilot handover vs refill point: drag to compare 2039 and 2043" hidden>
+  </div>
+  <p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p>
+</div>
+      <div class="eco-cmp-wrap" data-kind="madeup">
+  <h3>Home in 2039 vs home in 2043</h3>
+  <div class="eco-cmp" style="--ar:1200/850;--pos:50%" data-cmp>
+    <div class="eco-side eco-l"><span class="eco-ph" aria-hidden="true">img/cd/2039-home.webp</span><img src="img/cd/2039-home.webp" width="1200" height="850" alt="A bright 2039 living room with lit shelves of storage boxes, a floating desk with a holographic screen, a window seat, a yoga mat and plants, and no kitchen." loading="lazy" decoding="async"><span class="eco-lab">2039, where we say no</span></div>
+    <div class="eco-side eco-r"><span class="eco-ph" aria-hidden="true">img/cd/2043-home.webp</span><img src="img/cd/2043-home.webp" width="1200" height="675" alt="A 2043 home where the kitchen has become a study corner with shelves of rations." loading="lazy" decoding="async"><span class="eco-lab">2043, the future to avoid</span></div>
+    <span class="eco-handle" aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label="Home in 2039 vs home in 2043: drag to compare 2039 and 2043" hidden>
+  </div>
+  <p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p>
+</div>
+    </div>
+    <p class="eco-cap"><b>2043 is the future we want to avoid. 2039 is where we say no.</b></p>
+  </div>
+</section>
+<section class="eco" aria-labelledby="t-eco-f" data-nav="Ecosystem|Domain cards">
+  <div class="wrap">
+    <div class="head split">
+      <div><p class="eyebrow">Ecosystem</p><h2 id="t-eco-f" class="rv eco-h">Seven areas, two faces.</h2></div>
+      <p class="sub">Each card shows 2039 on the front and 2043 on the back. Select Show 2043 to flip it.</p>
+    </div>
+    <div class="eco-stack"><article class="eco-card" id="eco-card-home" style="--i:0" data-kind="madeup"><div class="eco-ch"><h3>Home</h3><button type="button" class="eco-flipbtn" aria-pressed="false" data-flip>Show 2043</button></div><div class="eco-flip"><div class="eco-face eco-front"><span class="eco-yr">2039</span><div class="eco-fw"><div class="eco-frame " style="--ar:1200/850"><span class="eco-ph" aria-hidden="true">img/cd/2039-home.webp</span><img src="img/cd/2039-home.webp" width="1200" height="850" alt="A bright 2039 living room with lit shelves of storage boxes, a floating desk with a holographic screen, a window seat, a yoga mat and plants, and no kitchen." loading="lazy" decoding="async"><div class="eco-kitchen" data-kind="madeup"><b>Where the kitchen used to be</b><span>Now: study, reading, exercise</span><i class="eco-mu">Made up</i></div></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><p>The kitchen becomes optional.</p></div><div class="eco-face eco-back"><span class="eco-yr">2043</span><div class="eco-fw"><div class="eco-frame " style="--ar:1200/675"><span class="eco-ph" aria-hidden="true">img/cd/2043-home.webp</span><img src="img/cd/2043-home.webp" width="1200" height="675" alt="A 2043 home where the kitchen has become a study corner with shelves of rations." loading="lazy" decoding="async"></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><p>The kitchen is gone; ration shelves take its place.</p></div></div></article><article class="eco-card" id="eco-card-housing" style="--i:1" data-kind="madeup"><div class="eco-ch"><h3>Housing</h3><button type="button" class="eco-flipbtn" aria-pressed="false" data-flip>Show 2043</button></div><div class="eco-flip"><div class="eco-face eco-front"><span class="eco-yr">2039</span><svg class="eco-plan" data-kind="madeup" viewBox="0 0 400 280" role="img" aria-label="A made-up 2039 floor plan with room labels only: Bedroom, Kitchen, Dining, Bath and Living, before the kitchen goes."><use href="#eco-plan-today"/></svg><i class="eco-mu">Made up</i><p>Floor plans are redrawn for living and study.</p></div><div class="eco-face"><span class="eco-yr">2043</span><p class="eco-big">One room does everything.</p></div></div></article><article class="eco-card" id="eco-card-health" style="--i:2" data-kind="madeup"><div class="eco-ch"><h3>Health</h3><button type="button" class="eco-flipbtn" aria-pressed="false" data-flip>Show 2043</button></div><div class="eco-flip"><div class="eco-face eco-front"><span class="eco-yr">2039</span><div class="eco-fw"><div class="eco-frame " style="--ar:992/749"><span class="eco-ph" aria-hidden="true">img/cd/2039-health.webp</span><img src="img/cd/2039-health.webp" width="992" height="749" alt="A doctor shows an older patient a body scan on a glass tablet in a 2039 clinic, beside a panel listing immunity, metabolic health, bone strength and sustained energy." loading="lazy" decoding="async"></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><p>Food as Preventive Care. Nutrition is integrated into everyday healthcare, with personalised plans that use NUTRICELL formats for different age groups and health needs.</p></div><div class="eco-face eco-back"><span class="eco-yr">2043</span><div class="eco-fw"><div class="eco-frame " style="--ar:1200/675"><span class="eco-ph" aria-hidden="true">img/cd/2043-account-check.webp</span><img src="img/cd/2043-account-check.webp" width="1200" height="675" alt="A family waits at an account-check desk while a clerk points at a screen." loading="lazy" decoding="async"></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><p>Your care depends on your account.</p></div></div></article><article class="eco-card" id="eco-card-jobs" style="--i:3" data-kind="madeup"><div class="eco-ch"><h3>Jobs</h3><button type="button" class="eco-flipbtn" aria-pressed="false" data-flip>Show 2043</button></div><div class="eco-flip"><div class="eco-face eco-front"><span class="eco-yr">2039</span><div class="eco-fw"><div class="eco-frame " style="--ar:1086/1448"><span class="eco-ph" aria-hidden="true">img/cd/2039-jobs.webp</span><img src="img/cd/2039-jobs.webp" width="1086" height="1448" alt="A consultant shows a family a redesigned home on a tablet." loading="lazy" decoding="async"></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><p>New roles appear, such as home retrofit consultants.</p></div><div class="eco-face"><span class="eco-yr">2043</span><p class="eco-big">The new roles sit inside the corporation.</p></div></div></article><article class="eco-card" id="eco-card-culture" style="--i:4" data-kind="madeup"><div class="eco-ch"><h3>Culture</h3><button type="button" class="eco-flipbtn" aria-pressed="false" data-flip>Show 2043</button></div><div class="eco-flip"><div class="eco-face"><span class="eco-yr">2039</span><p class="eco-big">Family recipes lose their use.</p></div><div class="eco-face eco-back"><span class="eco-yr">2043</span><div class="eco-fw"><div class="eco-frame " style="--ar:1200/675"><span class="eco-ph" aria-hidden="true">img/cd/2043-culture-recipe.webp</span><img src="img/cd/2043-culture-recipe.webp" width="1200" height="675" alt="A grandmother shows a girl a handwritten recipe book beside shelves of ration packs." loading="lazy" decoding="async"></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><p>The recipe book becomes a keepsake.</p></div></div></article><article class="eco-card" id="eco-card-infra" style="--i:5" data-kind="madeup"><div class="eco-ch"><h3>Infrastructure</h3><button type="button" class="eco-flipbtn" aria-pressed="false" data-flip>Show 2043</button></div><div class="eco-flip"><div class="eco-face eco-front"><span class="eco-yr">2039</span><div class="eco-fw"><div class="eco-frame " style="--ar:1200/849"><span class="eco-ph" aria-hidden="true">img/cd/2039-streets.webp</span><img src="img/cd/2039-streets.webp" width="1200" height="849" alt="A street of new food businesses: a flavour studio, a planning bar and a refill counter." loading="lazy" decoding="async"></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><p>New street businesses appear.</p></div><div class="eco-face eco-back"><span class="eco-yr">2043</span><div class="eco-fw"><div class="eco-frame " style="--ar:1200/675"><span class="eco-ph" aria-hidden="true">img/cd/2043-refill.webp</span><img src="img/cd/2043-refill.webp" width="1200" height="675" alt="People queue at a steel refill counter at dusk in 2043." loading="lazy" decoding="async"></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><p>One gated counter per street.</p></div></div></article><article class="eco-card eco-single" id="eco-card-failure" style="--i:6" data-kind="madeup"><div class="eco-ch"><h3>Failure</h3></div><div class="eco-flip"><div class="eco-face eco-front"><span class="eco-yr">2043</span><div class="eco-fw"><div class="eco-frame " style="--ar:1200/675"><span class="eco-ph" aria-hidden="true">img/cd/2043-denial-gate.webp</span><img src="img/cd/2043-denial-gate.webp" width="1200" height="675" alt="A crowd stands outside food gates showing red warning lights." loading="lazy" decoding="async"></div><p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p></div><p>Money and food together are still not a yes.</p></div></div></article></div>
+  </div>
+</section>
+<section class="eco" aria-labelledby="t-eco-g" data-nav="Ecosystem|Five ways to eat">
+  <div class="wrap">
+    <div class="head split">
+      <div><p class="eyebrow">Ecosystem, 2043</p><h2 id="t-eco-g" class="rv eco-h">Five ways to eat.</h2></div>
+      <p class="sub">Who you are decides how you eat.</p>
+    </div>
+    <div class="eco-tabs" data-tabs data-kind="madeup"><div role="tablist" aria-label="Five ways to eat"><button type="button" role="tab" id="eco-tab-0" aria-controls="eco-tp-0" aria-selected="true" tabindex="0">Owners</button><button type="button" role="tab" id="eco-tab-1" aria-controls="eco-tp-1" aria-selected="false" tabindex="-1">Protected</button><button type="button" role="tab" id="eco-tab-2" aria-controls="eco-tp-2" aria-selected="false" tabindex="-1">Subscribers</button><button type="button" role="tab" id="eco-tab-3" aria-controls="eco-tp-3" aria-selected="false" tabindex="-1">Unsubscribed</button><button type="button" role="tab" id="eco-tab-4" aria-controls="eco-tp-4" aria-selected="false" tabindex="-1">Forgotten</button></div><div role="tabpanel" id="eco-tp-0" aria-labelledby="eco-tab-0"><h3>Owners</h3><p>Private orchards and clean water. They never need the block.</p></div><div role="tabpanel" id="eco-tp-1" aria-labelledby="eco-tab-1"><h3>Protected</h3><p>A little fresh food, kept for the people who serve the system.</p></div><div role="tabpanel" id="eco-tp-2" aria-labelledby="eco-tab-2"><h3>Subscribers</h3><p>A monthly plan decides what arrives. Stop paying and it stops.</p></div><div role="tabpanel" id="eco-tp-3" aria-labelledby="eco-tab-3"><h3>Unsubscribed</h3><p>Discounted strips, aid and trade fill the gaps.</p></div><div role="tabpanel" id="eco-tp-4" aria-labelledby="eco-tab-4"><h3>Forgotten</h3><p>Not on the register, so not on any shelf. They scavenge and grow in hiding.</p></div></div>
+    <p class="eco-foot"><i class="eco-mu">Made up</i> Five made-up groups</p>
+  </div>
+</section>
+<section class="eco" aria-labelledby="t-eco-h" data-nav="Ecosystem|Two deep dives">
+  <div class="wrap">
+    <div class="head split">
+      <div><p class="eyebrow">Ecosystem, deep dives</p><h2 id="t-eco-h" class="rv eco-h">Two deep dives.</h2></div>
+      <p class="sub">A home that loses its kitchen, and a counter that says no.</p>
+    </div>
+    <div class="eco-dive" data-kind="madeup">
+      <h3>Home today, home in 2043</h3>
+      <div class="eco-seg" role="group" aria-label="Floor plan"><button type="button" aria-pressed="true" data-plan="today">Home today</button><button type="button" aria-pressed="false" data-plan="2043">2043 home</button></div>
+      <div class="eco-plans">
+        <figure data-planview="today"><svg class="eco-plan" viewBox="0 0 400 280" role="img" aria-label="Made-up floor plan of a home today, room labels only: Bedroom, Kitchen, Dining, Bath and Living."><use href="#eco-plan-today"/></svg><figcaption>Home today</figcaption></figure>
+        <figure data-planview="2043"><svg class="eco-plan" viewBox="0 0 400 280" role="img" aria-label="Made-up floor plan of a 2043 home: one room that does everything, a bath, ration shelves and a scanner slot."><use href="#eco-plan-2043"/></svg><figcaption>2043 home</figcaption></figure>
+      </div>
+      <p class="eco-foot"><i class="eco-mu">Made up</i> Room labels only.</p>
+    </div>
+    <div class="eco-dive eco-denial" data-kind="madeup" data-flow>
+      <div class="eco-frame eco-bgframe" style="--ar:1200/675"><span class="eco-ph" aria-hidden="true">img/cd/2043-denial-gate.webp</span><img src="img/cd/2043-denial-gate.webp" width="1200" height="675" alt="A crowd stands outside food gates showing red warning lights." loading="lazy" decoding="async"></div>
+      <div class="eco-denial-in">
+        <h3>A counter that says no</h3>
+        <ol class="eco-flow">
+          <li data-fs="1"><small>Step 1</small><b>Scan</b><span>A pack is scanned at the counter.</span></li>
+          <li data-fs="2"><small>Step 2</small><b>Account check</b><span>The account is read, not the person.</span></li>
+          <li data-fs="3" class="eco-no"><small>Step 3</small><b>Not eligible</b><span>The gate stays shut.</span></li>
+        </ol>
+        <button type="button" class="eco-run" data-flow-next hidden>Scan a pack</button>
+        <div class="eco-receipt" data-fs="3"><small>Receipt</small><b>BASE BLOCK</b><p>Not eligible</p><p class="eco-line">Money + food is not a yes.</p></div>
+        <p class="eco-meta"><span class="eco-tag">AI concept render</span><span class="eco-credit">AI concept render · [[AJ: credit per image]]</span></p>
+        <!-- [[AJ: confirm BASE BLOCK on the receipt, or give the 2043 pack name]] -->
+        <p class="eco-foot"><i class="eco-mu">Made up</i> <span class="eco-todo">[[AJ: confirm BASE BLOCK, or give the 2043 pack name]]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="eco" aria-labelledby="t-eco-i" data-nav="Build|What I built">
+  <div class="wrap">
+    <div class="head split">
+      <div><p class="eyebrow">Build</p><h2 id="t-eco-i" class="rv eco-h">What I built.</h2></div>
+      <p class="sub">Three pieces I made for this project.</p>
+    </div>
+    <div class="eco-tiles">
+      <article class="eco-tile"><div class="eco-tm"><div class="eco-frame" style="--ar:16/9"><span class="eco-ph" aria-hidden="true">video/cd/vr-loop.mp4</span><video controls preload="none" poster="img/cd/vr-poster.webp" playsinline aria-label="VR loop, a short clip"><source src="video/cd/vr-loop.mp4" type="video/mp4"></video></div></div><h3>VR loop</h3><p>A short loop that puts you inside the 2039 and 2043 worlds. <span class="eco-todo">[[AJ: confirm placeholder video and poster]]</span></p></article>
+      <article class="eco-tile" data-kind="madeup"><div class="eco-tm"><div class="eco-frame" style="--ar:16/9"><span class="eco-ph" aria-hidden="true">img/cd/twin-shot.webp</span><img src="img/cd/twin-shot.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" data-ph></div></div><h3>Nutra Lab 2039, the digital twin</h3><p class="eco-label">Synthetic story prop</p><p>A fictional simulation of the 2039 pilot route, built for the VR experience.</p><a class="eco-btn" href="https://akshatjerath.github.io/Nutricell-Twin/" target="_blank" rel="noopener noreferrer">Open the twin<span class="sr nt"> (opens in a new tab)</span></a><small class="eco-url">akshatjerath.github.io/Nutricell-Twin/</small></article>
+      <article class="eco-tile" data-kind="madeup"><div class="eco-tm"><div class="eco-frame" style="--ar:16/9"><span class="eco-ph" aria-hidden="true">img/cd/game-shot.webp</span><img src="img/cd/game-shot.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" data-ph></div></div><h3>The Last Harvest</h3><p>In 2043 Nutricell owns every seed and counts every quota. One guava, passed hand to hand, can still be planted.</p><a class="eco-btn" href="https://akshatjerath.github.io/AGC-Game/" target="_blank" rel="noopener noreferrer">Play the game<span class="sr nt"> (opens in a new tab)</span></a><small class="eco-url">akshatjerath.github.io/AGC-Game/</small></article>
+    </div>
+  </div>
+</section>
+<!-- ===== /Ecosystem block ===== -->
+
 <section class="band" aria-labelledby="t-crit" data-nav="Reflection|Decisions and critique">
   <div class="wrap">
     <div class="head split">
@@ -636,6 +786,22 @@
   </div>
 </section>
 
+<section aria-labelledby="t-eco-j" data-nav="Reflection|What went wrong">
+  <div class="wrap">
+    <div class="head split">
+      <div><p class="eyebrow">Reflection</p><h2 id="t-eco-j" class="rv eco-h">What went wrong.</h2></div>
+      <p class="sub">Five things I would do differently.</p>
+    </div>
+    <ol class="eco-wrong">
+      <li><b>The first version was too safe.</b> Faculty said so, and they were right.</li>
+      <li><b>There were logic gaps.</b> Some steps in the story did not follow from the one before.</li>
+      <li><b>We leaned heavily on AI.</b> Many images and ideas started as AI output.</li>
+      <li><b>We got no early pitch feedback.</b> We heard the hard questions late.</li>
+      <li><b>Our groups looked too similar.</b> Different groups of people ended up with near-identical stories.</li>
+    </ol>
+  </div>
+</section>
+
 <section aria-labelledby="t-q" data-nav="Reflection|Open questions">
   <div class="wrap">
     <p class="eyebrow">Open questions</p><h2 id="t-q" class="sr">Open questions</h2>
@@ -648,5 +814,6 @@
 <script src="vendor/lenis.min.js" defer></script>
 <script src="case.js" defer></script>
 <script src="nav.js" defer></script>
+<script src="cd-eco.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,206 @@
+/* Critical Design page: the ecosystem block (sections A, C to J).
+   Plain CSS, reuses the .cdp tokens from case.css (--w-*, --tom, --amber, --leaf). No new colours.
+   Inspired by React Bits: Scroll Stack (sticky card stack) and Flip Card (3D flip). Re-implemented in CSS/vanilla JS. */
+
+.eco .wrap{position:relative}
+.eco-defs{position:absolute;width:0;height:0;overflow:hidden}
+.eco-todo{display:inline-block;padding:1px 8px;border:1px dashed var(--amber);border-radius:6px;color:var(--amber);font-size:.9em}
+.eco-mu,.eco-chip{font-style:normal;display:inline-block;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em;border:1px solid var(--w-line);color:var(--w-muted)}
+.eco-chip.real{border-color:var(--leaf);color:var(--leaf)}
+.eco-chip.made{border-color:var(--amber);color:var(--amber)}
+.eco-foot{margin-top:18px;color:var(--w-muted);font-size:16px}
+.eco-h{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .eco-h.rv{opacity:0;translate:0 14px;transition:opacity .5s var(--ease-out),translate .5s var(--ease-out)}
+  .eco-h.rv.in{opacity:1;translate:none}
+}
+
+/* A: role strip */
+.eco-a{padding-block:clamp(32px,5vw,56px)}
+.eco-role{font-size:clamp(18px,1.6vw,22px);margin-bottom:20px}
+.eco-role b{color:var(--w-muted);font-weight:500;margin-right:8px}
+.eco-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--w-ink)}
+.eco-sum div{padding:14px 20px 0 0}
+.eco-sum dt{font-size:16px;color:var(--w-muted)}
+.eco-sum dd{font-size:clamp(18px,1.5vw,21px);line-height:1.3;margin-top:4px}
+.eco-realbtn,.eco-run,.eco-seg button,.eco-flipbtn,.eco-tabs [role=tab]{font:600 16px/1 var(--body);color:var(--w-ink);background:transparent;border:1.5px solid var(--w-line);border-radius:999px;padding:11px 18px;cursor:pointer}
+.eco-realbtn{margin-top:22px}
+.eco-realbtn[aria-pressed=true],.eco-seg button[aria-pressed=true],.eco-tabs [role=tab][aria-selected=true]{background:var(--w-ink);color:var(--w-bg);border-color:var(--w-ink)}
+.eco button:focus-visible,.eco [role=button]:focus-visible{outline:3px solid var(--w-ink);outline-offset:3px}
+.eco-key{margin-top:14px;color:var(--w-muted);font-size:16px}
+.eco-real [data-kind=madeup]{opacity:.35}
+.eco-real [data-kind=real]{outline:2px solid var(--leaf);outline-offset:6px}
+
+/* images: frame, tag, credit chip */
+.eco-fig{margin:0;display:grid;gap:10px}
+.eco-fig figcaption,.eco-plans figcaption{color:var(--w-muted);font-size:17px}
+.eco-frame{position:relative;aspect-ratio:var(--ar);background:var(--w-panel);border:1.5px dashed var(--w-line);border-radius:18px;overflow:hidden}
+.eco-ph{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;color:var(--w-muted);font-size:14px;word-break:break-all}
+.eco-frame>img,.eco-side>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.eco-frame>img[hidden]{display:none}
+.eco-fw{display:grid;gap:8px}
+.eco-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.eco-tag,.eco-credit{font-size:13px;line-height:1.2;font-weight:600;color:var(--w-ink);border:1px solid var(--w-line);border-radius:999px;padding:4px 10px}
+.eco-credit{font-weight:500;color:var(--w-muted)}
+.eco-offer{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.eco-f-products{grid-column:span 7}.eco-f-pilot{grid-column:span 5}.eco-f-home{grid-column:1/-1}
+.eco-f-home{max-width:980px}
+.eco-pin{position:absolute;z-index:3;top:42px;right:14px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:var(--tom);color:#2F3D2B;font:700 15px/1 var(--body);cursor:pointer;padding:0}
+.eco-f-home .eco-pin{top:auto;bottom:44px;right:14px}
+.eco-notes{margin:26px 0 0;padding-left:1.4em;color:var(--w-ink);display:grid;gap:8px;max-width:70ch;font-size:17px}
+.eco-notes li[data-pin-note]{padding-left:4px}
+.eco-pop{position:absolute;z-index:6;right:12px;top:80px;max-width:min(320px,86%);background:var(--w-bg);color:var(--w-ink);border:1.5px solid var(--w-ink);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.35}
+.eco-pop[hidden]{display:none}
+
+/* kitchen annotation: edit the four numbers here [[AJ: nudge after viewing]] */
+.eco-kitchen{position:absolute;z-index:2;left:50%;top:14%;width:46%;height:52%;border:2px dashed #fff;border-radius:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:10px 12px;color:#fff;background:rgba(12,14,17,.18);text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none}
+.eco-kitchen b{font-size:clamp(13px,1.6vw,19px)}
+.eco-kitchen span{font-size:clamp(12px,1.3vw,16px)}
+.eco-kitchen .eco-mu{position:absolute;top:8px;right:10px;color:#fff;border-color:#fff;text-shadow:none;background:rgba(12,14,17,.5);font-size:12px}
+
+/* D: futures wheel */
+.eco-wheelbox{position:relative;max-width:1000px;margin-inline:auto}
+.eco-wheel{display:block;width:100%;height:auto}
+.eco-spoke{stroke:var(--w-line);stroke-width:2;stroke-dasharray:4 6}
+.eco-core ellipse{fill:var(--w-ink)}
+.eco-core text{fill:var(--w-bg);font:700 24px var(--body)}
+.eco-node{cursor:pointer}
+.eco-node rect{fill:var(--w-panel);stroke:var(--w-ink);stroke-width:2}
+.eco-node text{fill:var(--w-ink);font:600 21px var(--body);pointer-events:none}
+.eco-node:hover rect,.eco-node[aria-expanded=true] rect{fill:var(--w-ink)}
+.eco-node:hover text,.eco-node[aria-expanded=true] text{fill:var(--w-bg)}
+.eco-bad rect{stroke:var(--tom)}
+.eco-node:focus-visible{outline:none}
+.eco-node:focus-visible rect{stroke:var(--tom);stroke-width:5}
+.eco-panel{position:relative;margin-top:18px;background:var(--w-panel);border:1.5px solid var(--w-ink);border-radius:var(--r);padding:22px 24px}
+.eco-panel h3{margin-bottom:10px}
+.eco-panel button{position:absolute;top:14px;right:14px;font:600 15px var(--body);color:var(--w-ink);background:transparent;border:1.5px solid var(--w-line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.eco-wcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.eco-wcard{background:var(--w-panel);border:1.5px solid var(--w-line);border-radius:var(--r);padding:18px 20px}
+.eco-wcard dl,.eco-panel dl{display:grid;gap:10px;margin-top:10px}
+.eco-wcard dt,.eco-panel dt{font-size:14px;font-weight:600;color:var(--w-muted);text-transform:uppercase;letter-spacing:.05em}
+.eco-wcard dd,.eco-panel dd{font-size:18px;line-height:1.3}
+.eco-avoid dt{color:var(--tom)}
+.eco-none{color:var(--w-muted)}
+/* wide + JS: wheel and panel. Narrow or no JS: stacked cards */
+.eco-wheelbox{display:none}
+@media (min-width:640px){
+  html:not(.no-js) .eco-wheelbox{display:block}
+  html:not(.no-js) .eco-wcards{display:none}
+}
+
+/* E: drag slider */
+.eco-cmps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start}
+.eco-cmp-wrap h3{margin-bottom:12px}
+.eco-cmp-wrap:first-child .eco-cmp{max-width:560px}
+.eco-cmp{position:relative;aspect-ratio:var(--ar);border-radius:18px;overflow:hidden;border:1.5px dashed var(--w-line);background:var(--w-panel);touch-action:pan-y}
+.eco-side{position:absolute;inset:0}
+.eco-l{z-index:1;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.eco-lab{position:absolute;bottom:10px;z-index:2;font-size:13px;font-weight:600;color:#fff;background:rgba(12,14,17,.72);border-radius:999px;padding:4px 9px;max-width:46%}
+.eco-l .eco-lab{left:10px}
+.eco-r .eco-lab{right:10px}
+.eco-handle{position:absolute;z-index:3;top:0;bottom:0;left:var(--pos);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
+.eco-handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 14l-8 8 8 8M27 14l8 8-8 8' fill='none' stroke='%232F3D2B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.eco-cmp input{position:absolute;z-index:5;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.eco-cmp:has(input:focus-visible) .eco-handle::after{outline:3px solid var(--tom);outline-offset:3px}
+.eco-cap{margin-top:26px;font-size:clamp(18px,1.6vw,22px)}
+/* no JS or narrow: the two images stack with labels */
+.no-js .eco-cmp,.eco-cmp[data-stack]{aspect-ratio:auto;overflow:visible;border:0;background:none;display:grid;gap:14px}
+.no-js .eco-side,.eco-cmp[data-stack] .eco-side{position:relative;inset:auto;clip-path:none;aspect-ratio:var(--ar);border-radius:18px;overflow:hidden;border:1.5px dashed var(--w-line);background:var(--w-panel)}
+.no-js .eco-handle,.eco-cmp[data-stack] .eco-handle{display:none}
+.no-js .eco-lab,.eco-cmp[data-stack] .eco-lab{bottom:auto;top:10px;left:10px;right:auto}
+.eco-cmp[data-stack] input{display:none}
+
+/* F: sticky stack of flip cards */
+.eco-stack{display:grid;gap:36px}
+.eco-card{position:sticky;top:calc(88px + var(--i) * 14px);background:var(--w-panel);border:1.5px solid var(--w-ink);border-radius:var(--r);padding:20px 22px 22px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.eco-ch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.eco-flip{display:grid;perspective:1400px}
+.eco-face{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 24px;align-content:start;align-items:start;backface-visibility:hidden;transition:transform .6s var(--ease)}
+.eco-face .eco-yr{grid-column:1/-1;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--w-muted)}
+.eco-face p{font-size:clamp(17px,1.5vw,20px);line-height:1.35;align-self:center}
+.eco-face .eco-big{grid-column:1/-1;font-size:clamp(26px,3.6vw,44px);font-weight:700;line-height:1.1;padding-block:clamp(20px,5vw,60px)}
+.eco-face .eco-plan{max-width:460px}
+.eco-face>.eco-mu{justify-self:start}
+.eco-back{transform:rotateY(180deg)}
+.eco-card.flipped .eco-front{transform:rotateY(-180deg)}
+.eco-card.flipped .eco-back{transform:rotateY(0)}
+.eco-single .eco-face{transition:none}
+.eco-front .eco-frame{max-height:420px}
+/* no JS: both faces, stacked, no flip */
+.no-js .eco-card{position:static}
+.no-js .eco-face{grid-area:auto;transform:none;margin-bottom:22px}
+.no-js .eco-flip{display:block}
+.no-js .eco-flipbtn{display:none}
+@media (prefers-reduced-motion:reduce){.eco-face{transition:none}}
+
+/* G: tabs */
+.eco-tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.eco-tabs [role=tabpanel]{background:var(--w-panel);border:1.5px solid var(--w-line);border-radius:var(--r);padding:24px;max-width:70ch}
+.eco-tabs [role=tabpanel] p{font-size:clamp(20px,2vw,26px);line-height:1.3;margin-top:8px}
+.eco-tabs [role=tabpanel][hidden]{display:none}
+.no-js .eco-tabs [role=tablist]{display:none}
+.no-js .eco-tabs [role=tabpanel]{margin-bottom:12px}
+
+/* H: deep dives */
+.eco-dive{position:relative;border:1.5px solid var(--w-line);border-radius:var(--r);padding:clamp(18px,3vw,32px);margin-bottom:28px;overflow:hidden}
+.eco-seg{display:flex;gap:10px;margin:14px 0 18px}
+.eco-seg[hidden],.eco-run[hidden]{display:none}
+.eco-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.eco-plans figure{margin:0}
+.eco-plan{display:block;width:100%;max-width:520px;height:auto;background:var(--w-bg);border:1.5px solid var(--w-line);border-radius:14px}
+.p-wall{fill:none;stroke:var(--w-ink);stroke-width:4}
+.p-line{fill:none;stroke:var(--w-ink);stroke-width:2;stroke-dasharray:none}
+.p-box{fill:var(--w-panel);stroke:var(--tom);stroke-width:2}
+.p-t{font:600 16px var(--body);fill:var(--w-ink);text-anchor:middle}
+.p-s{font:500 13px var(--body);fill:var(--w-muted);text-anchor:middle}
+.js-plan [data-planview][hidden]{display:none}
+.eco-bgframe{position:absolute !important;inset:0;aspect-ratio:auto !important;border:0;border-radius:0;z-index:0}
+.eco-bgframe>img{filter:none}
+.eco-bgframe::after{content:"";position:absolute;inset:0;background:rgba(47,61,43,.82);z-index:1}
+.eco-bgframe .eco-ph{z-index:0}
+.eco-denial-in{position:relative;z-index:2}
+.eco-flow{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.eco-flow li{background:var(--w-panel);border:1.5px solid var(--w-line);border-radius:var(--r);padding:16px 18px;position:relative}
+.eco-flow small{display:block;color:var(--w-muted);font-size:14px}
+.eco-flow b{display:block;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.eco-flow span{display:block;margin-top:6px;font-size:17px;color:var(--w-muted)}
+.eco-flow li.eco-no b{color:var(--tom)}
+.eco-flow li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;translate:0 -50%;z-index:2;font-weight:700;font-size:20px;background:var(--w-bg);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.eco-receipt{margin-top:14px;max-width:340px;background:#EFE9DA;color:#2F3D2B;border:2px dashed #2F3D2B;border-radius:6px;padding:16px 18px;font-family:var(--body)}
+.eco-receipt small{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.eco-receipt b{display:block;font-size:28px;letter-spacing:.03em}
+.eco-receipt p{font-size:17px}
+.eco-receipt .eco-line{margin-top:6px;font-weight:700;color:#9A2E22}
+.js-flow [data-fs]{opacity:.35}
+.js-flow [data-fs].on{opacity:1}
+.js-flow .eco-receipt:not(.on){display:none}
+@media (prefers-reduced-motion:no-preference){.js-flow [data-fs]{transition:opacity .3s}}
+
+/* I: tiles, J: what went wrong */
+.eco-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.eco-tile h3{margin:14px 0 6px}
+.eco-tile p{color:var(--w-muted);font-size:18px}
+.eco-tile .eco-frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent}
+.eco-wrong{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:w;max-width:800px;border-top:2px solid var(--w-ink)}
+.eco-wrong li{counter-increment:w;padding:16px 0 16px 52px;border-bottom:1px solid var(--w-line);position:relative;font-size:clamp(18px,1.6vw,21px);line-height:1.35}
+.eco-wrong li::before{content:counter(w);position:absolute;left:0;top:14px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--w-ink);display:grid;place-items:center;font-weight:700}
+.eco-wrong b{font-weight:700}
+
+/* small screens */
+@media (max-width:760px){
+  .eco-sum{grid-template-columns:minmax(0,1fr)}
+  .eco-offer{grid-template-columns:minmax(0,1fr)}
+  .eco-f-products,.eco-f-pilot,.eco-f-home{grid-column:auto}
+  .eco-face{grid-template-columns:minmax(0,1fr)}
+  .eco-card{position:static}
+  .eco-flow{grid-template-columns:minmax(0,1fr)}
+  .eco-flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;translate:-50% 0}
+}
+@media (max-width:420px){.eco-kitchen{display:none}}
+
+/* tile links */
+.eco-btn{display:inline-block;margin-top:14px;font:600 16px/1 var(--body);color:var(--w-bg);background:var(--w-ink);border-radius:999px;padding:12px 20px;text-decoration:none}
+.eco-btn:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
+.eco-url{display:block;margin-top:8px;color:var(--w-muted);font-size:14px;overflow-wrap:anywhere}
+.eco-label{display:inline-block;margin-bottom:6px;padding:1px 8px;border:1px solid var(--w-line);border-radius:999px;font-size:13px;font-weight:600;color:var(--w-muted)}
