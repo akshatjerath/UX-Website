@@ -315,7 +315,7 @@
   });
 
   // Corners: previous and next project, always one click away.
-  const ORDER = [["ankur.html", "Ankur"], ["angry-toast.html", "Angry Toast"], ["savvy.html", "SAVVY"], ["critical-design.html", "Critical Design"], ["greggs.html", "Greggs 2050"], ["orirri.html", "ORRIRI 2030"]];
+  const ORDER = [["ankur.html", "Ankur"], ["angry-toast.html", "Angry Toast"], ["critical-design.html", "Critical Design"], ["savvy.html", "SAVVY"], ["greggs.html", "Greggs 2050"], ["orirri.html", "ORRIRI 2030"]];
   const page = location.pathname.split("/").pop().replace(/^savvy-(ios|android)\.html$/, "savvy.html");
   const here = ORDER.findIndex(([f]) => page === f);
   if (here >= 0){

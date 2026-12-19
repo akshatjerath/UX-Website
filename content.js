@@ -24,7 +24,7 @@ const ME = {
 const DRAFT = !/github\.io$|akshatjerath\.com$/.test(location.hostname) || /[?&]draft\b/.test(location.search);
 
 /* ----- SAVVY final design: the spotlight. r = [left, top, width, height] of each highlight, in % of the screen. ----- */
-const SPOT = {img:"savvy-n-answer", alt:"SAVVY answer screen, night theme: best price tonight ₹1,450 on EazyDiner, you keep ₹550", items:[
+const SPOT = {img:"savvy/savvy-n-answer", alt:"SAVVY answer screen, night theme: best price tonight ₹1,450 on EazyDiner, you keep ₹550", items:[
   {r:[4,16.5,92,19], t:"One price first: the cash you pay tonight."},
   {r:[8,36,46,7], t:"What you keep, compared with just paying the bill."},
   {r:[4,59.5,92,20.5], t:"Coins sit on their own line and never change the order."},
@@ -130,15 +130,15 @@ const FL = {
 
 /* ----- SAVVY iteration journey: one stop per version. img is a file in img/ (without .webp). sw = colours, f = fonts, na = note when there are no colours. ----- */
 const ITER = [
- {v:"v1", imgs:["savvy-it1-1","savvy-it1-2","savvy-it1-3","savvy-it1-4","savvy-it1-5"], alts:["a list of restaurants, each with an image block and a data block","a Book or Pay switch above one large restaurant data block","a Book or Pay switch with time slots for Swiggy, District, Eazy Diner and Zomato","a Book or Pay switch above an Enter Amt button","a Book or Pay switch, Rs.2000 entered, and time slots for each app"], t:"Grey boxes in Figma", d:"Version 1: grey boxes in Figma to test the order of screens: list, Book or Pay, time slots per app, amount.", na:"Grey boxes, no colour"},
- {v:"v2", img:"it-v1", t:"Test the idea", d:"Eight screens. Book or pay, and every app's price in one list.", sw:["#6C5CE7","#12B76A","#1A1526","#ECE9FF"], f:"Inter"},
- {v:"v3", img:"it-v2", t:"Intent first", d:"Starts from your plan: today, 4 PM, 2 guests, and who has your table. A restaurant-host side too, dropped later.", na:"Same purple look as v2"},
- {v:"v4", img:"it-v3", t:"Rebuilt on audit data", d:"Greyscale wireframes with real offers from the 10-restaurant audit. Walk-in offers are small, shown honestly.", na:"Greyscale wireframe"},
- {v:"v5", img:"it-v4", t:"Hi-fi in teal", d:"17 screens. Critique found a confusing card boost, a Book button with no redirect, no way to use a friend's card, and coins marked differently. Amber became the coin colour.", sw:["#0C7C6D","#13211E","#A85B00","#EEF1EF"], f:"Inter"},
- {v:"v6", img:"it-v5", t:"One design system", d:"Teal for structure, coral for the one main action, amber only for coins. Money set in a mono font.", sw:["#0C7C6D","#FF6B5A","#C98A2B","#F5F4F2"], f:"Inter + IBM Plex Mono"},
- {v:"v7", img:"it-v6", t:"Image-forward", d:"Food photography leads the home screen, so you pick the place first.", na:"Photo-led pass on the v6 system"},
- {v:"M3", img:"it-and", t:"Android in Material 3", d:"Each app as a card: what you pay now, the instant part, coins later, cover. Ranked by real cash saving.", sw:["#0C7C6D","#C98A2B","#1A1622","#E1F0EC"], f:"Inter + IBM Plex Mono + Archivo"},
- {v:"Final", img:"it-final-n", t:"One answer, night and day", d:"₹1,450 on EazyDiner, you keep ₹550. The maths sits underneath. Night and day, on iOS and Android.", sw:["#0B0B0A","#D4FF3F","#FFB547","#F5F2EA"], f:"Inter"}];
+ {v:"v1", imgs:["savvy/savvy-it1-1","savvy/savvy-it1-2","savvy/savvy-it1-3","savvy/savvy-it1-4","savvy/savvy-it1-5"], alts:["a list of restaurants, each with an image block and a data block","a Book or Pay switch above one large restaurant data block","a Book or Pay switch with time slots for Swiggy, District, Eazy Diner and Zomato","a Book or Pay switch above an Enter Amt button","a Book or Pay switch, Rs.2000 entered, and time slots for each app"], t:"Grey boxes in Figma", d:"Version 1: grey boxes in Figma to test the order of screens: list, Book or Pay, time slots per app, amount.", na:"Grey boxes, no colour"},
+ {v:"v2", img:"ankur/it-v1", t:"Test the idea", d:"Eight screens. Book or pay, and every app's price in one list.", sw:["#6C5CE7","#12B76A","#1A1526","#ECE9FF"], f:"Inter"},
+ {v:"v3", img:"ankur/it-v2", t:"Intent first", d:"Starts from your plan: today, 4 PM, 2 guests, and who has your table. A restaurant-host side too, dropped later.", na:"Same purple look as v2"},
+ {v:"v4", img:"ankur/it-v3", t:"Rebuilt on audit data", d:"Greyscale wireframes with real offers from the 10-restaurant audit. Walk-in offers are small, shown honestly.", na:"Greyscale wireframe"},
+ {v:"v5", img:"ankur/it-v4", t:"Hi-fi in teal", d:"17 screens. Critique found a confusing card boost, a Book button with no redirect, no way to use a friend's card, and coins marked differently. Amber became the coin colour.", sw:["#0C7C6D","#13211E","#A85B00","#EEF1EF"], f:"Inter"},
+ {v:"v6", img:"ankur/it-v5", t:"One design system", d:"Teal for structure, coral for the one main action, amber only for coins. Money set in a mono font.", sw:["#0C7C6D","#FF6B5A","#C98A2B","#F5F4F2"], f:"Inter + IBM Plex Mono"},
+ {v:"v7", img:"ankur/it-v6", t:"Image-forward", d:"Food photography leads the home screen, so you pick the place first.", na:"Photo-led pass on the v6 system"},
+ {v:"M3", img:"ankur/it-and", t:"Android in Material 3", d:"Each app as a card: what you pay now, the instant part, coins later, cover. Ranked by real cash saving.", sw:["#0C7C6D","#C98A2B","#1A1622","#E1F0EC"], f:"Inter + IBM Plex Mono + Archivo"},
+ {v:"Final", img:"ankur/it-final-n", t:"One answer, night and day", d:"₹1,450 on EazyDiner, you keep ₹550. The maths sits underneath. Night and day, on iOS and Android.", sw:["#0B0B0A","#D4FF3F","#FFB547","#F5F2EA"], f:"Inter"}];
 
 /* ----- Ankur competitor table. Five letters per tool, Y or N, in the order of cols. ----- */
 const ANKUR_CM = {cols:["Teacher observation","Non-diagnostic","NCF-FS native","Pre-primary, 3 to 6","AI targets the teacher approves"], rows:[

@@ -177,6 +177,15 @@
   task(() => {
     /* ---------- project panels stack as you scroll: the one being covered shrinks back and dims ---------- */
     const pjs = [...document.querySelectorAll(".pj")];
+    // Index chips: jump to a card. Cards are sticky, so aim at where card i sits in the stack, not at its stuck position.
+    document.querySelectorAll(".work-idx a").forEach(a => a.addEventListener("click", e => {
+      const i = pjs.findIndex(p => "#" + p.id === a.getAttribute("href")); if (i < 0) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      const st = pjs[0].parentElement, gap = parseFloat(getComputedStyle(st).rowGap) || 0, top = parseFloat(getComputedStyle(pjs[0]).top) || 80;
+      const above = pjs.slice(0, i).reduce((s, p) => s + p.offsetHeight + gap, 0);
+      const y = st.getBoundingClientRect().top + scrollY + above - (top + i * (innerWidth > 899 ? 16 : 10));
+      if (window.lenis) lenis.scrollTo(y, {immediate: RM}); else scrollTo({top: y, behavior: RM ? "auto" : "smooth"});
+    }));
     // Scroll work is split in two: stackRead/tlRead only measure, stackWrite/tlWrite only change styles,
     // and onScroll runs every read before any write, so the browser lays the page out once per frame.
     const stackRead = () => RM ? [] : pjs.map((p, i) => {
