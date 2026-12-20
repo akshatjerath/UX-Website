@@ -490,6 +490,7 @@ body.csp.ank{--w-bg:#FDFBF5;--w-ink:#1E2D25;--w-muted:#536259;--w-accent:#1D723E
 .gauge .tick{position:absolute;bottom:-26px;translate:-50% 0;font-size:15px;color:var(--w-muted)}
 .gauge .lbl{position:absolute;left:75%;top:-30px;translate:-50% 0;font-weight:700;white-space:nowrap}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cta-hint{margin:12px 0 0;font-size:16px;color:var(--w-muted)}
 .btn-ink{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;background:var(--w-ink);color:var(--w-bg);text-decoration:none;font-weight:600}
 .btn-ink:hover{background:#000}
 @media (max-width:820px){
@@ -736,6 +737,12 @@ body.csp.cdp{--w-bg:#2F3D2B;--w-ink:#E6EDD8;--w-muted:#B5C0A6;--w-accent:#E6EDD8
 /* =================== SIDE NAV: Branched Menu + Line Sidebar proximity (ported from React Bits, MIT + Commons Clause) ===================
    Built by case.js from every <section data-nav="Group|Label">. Shown from 1200px; the content shifts right to make room. */
 .bm{display:none}
+.toc{padding-block:20px;border-block:1px solid var(--w-line)}
+.toc-t{margin:0 0 8px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--w-muted)}
+.toc-g{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font-size:16px}
+.toc-g b{flex:0 0 100%;font-weight:600}
+.toc-g a{padding-block:4px;color:inherit;text-underline-offset:3px}
+@media (min-width:1200px){.toc{display:none}}
 @media (min-width:1200px){
   .csp .wrap{margin-left:max(296px,calc((100vw - var(--maxw)) / 2));margin-right:auto;max-width:min(var(--maxw),calc(100vw - 320px))}
   .bm{display:flex;flex-direction:column;position:fixed;z-index:40;left:24px;top:96px;max-height:calc(100vh - 170px);overflow:auto;width:248px;
@@ -1924,7 +1931,7 @@ body.csp.cs-toast{--w-bg:#8F2418;--w-ink:#FCEFCB;--w-muted:#F2DDB4;--w-accent:#F
 .jr-dot i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--w-line);background:var(--w-bg);color:var(--w-ink);font:700 17px var(--body);font-style:normal;transition:background .3s,border-color .3s,color .3s}
 .jr-dot.done i{border-color:var(--jr,#1D723E)}.jr-dot[aria-current="step"] i{background:var(--jr,#1D723E);border-color:var(--jr,#1D723E);color:#fff;transform:scale(1.12)}
 .jr-dot[aria-current="step"]{color:var(--w-ink)}
-.jr-stage{list-style:none;margin:0;padding:0}
+.jr-stage{list-style:none;margin:0;padding:0;overflow-x:clip} /* the slide-in nudges a step 24px right; clip it so the page never scrolls sideways */
 .jr-step{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;padding:18px;border-radius:24px;border:1px solid var(--w-line);background:color-mix(in srgb,var(--w-panel) 70%,transparent)}
 .jr-fig{margin:0;display:grid;place-items:center;min-height:300px;border-radius:16px;background:var(--jr-bg,#fff);overflow:hidden}
 .jr-fig img{width:100%;height:auto;max-height:520px;object-fit:contain}

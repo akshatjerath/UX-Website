@@ -126,6 +126,15 @@
         ${grp.items.map((it, k) => `<a class="bm-item" href="#${it.target.id || ""}" data-g="${gi}" data-k="${k}"><span>${it.label}</span></a>`).join("")}</div></div></div></div>`;
     }).join("");
     document.body.appendChild(nav);
+    // Below 1200px the side nav is hidden, so long pages (<main data-toc>) get the same sections as a short list after the intro.
+    const mainEl = document.querySelector("main[data-toc]"), intro = mainEl && mainEl.querySelector("section");
+    if (intro){
+      const toc = document.createElement("nav");
+      toc.className = "toc wrap"; toc.setAttribute("aria-label", "On this page");
+      toc.innerHTML = '<p class="toc-t">On this page</p>' + groups.map(grp => `<p class="toc-g"><b>${grp.g}</b>${grp.items.filter(it => it.target.id).map(it => `<a href="#${it.target.id}">${it.label}</a>`).join("")}</p>`).join("");
+      toc.addEventListener("click", e => { const a = e.target.closest("a"); const t = a && document.getElementById(a.hash.slice(1)); if (t){ e.preventDefault(); goTo(t); } });
+      intro.after(toc);
+    }
     const mark = nav.querySelector(".bm-mark"), secEls = [...nav.querySelectorAll(".bm-sec")], links = [...nav.querySelectorAll(".bm-item")];
     const open = gi => secEls.forEach((s, i) => { s.classList.toggle("open", i === gi); s.querySelector(".bm-head").setAttribute("aria-expanded", String(i === gi)); });
     const setActive = (gi, k) => {
@@ -291,7 +300,8 @@
     new IntersectionObserver((es, o) => {
       if (!es[0].isIntersecting) return; o.disconnect();
       const t0 = performance.now(), D = 900;
-      const step = now => { const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e); if (p < 1) requestAnimationFrame(step); };
+      // The rAF timestamp can be earlier than t0, so clamp p to 0..1. The last frame writes the exact final value.
+      const step = now => { const p = Math.max(0, Math.min(1, (now - t0) / D)), e = 1 - Math.pow(1 - p, 3); el.textContent = p < 1 ? fmt(to * e) : fmt(to); if (p < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }, {threshold: .6}).observe(el);
   });
@@ -315,7 +325,7 @@
   });
 
   // Corners: previous and next project, always one click away.
-  const ORDER = [["ankur.html", "Ankur"], ["angry-toast.html", "Angry Toast"], ["critical-design.html", "Critical Design"], ["savvy.html", "SAVVY"], ["greggs.html", "Greggs 2050"], ["orirri.html", "ORRIRI 2030"]];
+  const ORDER = [["ankur.html", "Ankur"], ["savvy.html", "SAVVY"], ["angry-toast.html", "Angry Toast"], ["critical-design.html", "Critical Design"], ["greggs.html", "Greggs 2050"], ["orirri.html", "ORRIRI 2030"]];
   const page = location.pathname.split("/").pop().replace(/^savvy-(ios|android)\.html$/, "savvy.html");
   const here = ORDER.findIndex(([f]) => page === f);
   if (here >= 0){

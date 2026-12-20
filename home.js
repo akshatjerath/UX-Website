@@ -182,7 +182,8 @@
       const i = pjs.findIndex(p => "#" + p.id === a.getAttribute("href")); if (i < 0) return;
       e.preventDefault(); e.stopImmediatePropagation();
       const st = pjs[0].parentElement, gap = parseFloat(getComputedStyle(st).rowGap) || 0, top = parseFloat(getComputedStyle(pjs[0]).top) || 80;
-      const above = pjs.slice(0, i).reduce((s, p) => s + p.offsetHeight + gap, 0);
+      const above = pjs.slice(0, i).reduce((s, p) => s + p.offsetHeight + gap, 0)
+        + [...st.querySelectorAll(".grp-h")].filter(h => h.compareDocumentPosition(pjs[i]) & Node.DOCUMENT_POSITION_FOLLOWING).reduce((s, h) => s + h.offsetHeight + gap + (parseFloat(getComputedStyle(h).marginBottom) || 0), 0); // group labels sit in the same grid
       const y = st.getBoundingClientRect().top + scrollY + above - (top + i * (innerWidth > 899 ? 16 : 10));
       if (window.lenis) lenis.scrollTo(y, {immediate: RM}); else scrollTo({top: y, behavior: RM ? "auto" : "smooth"});
     }));

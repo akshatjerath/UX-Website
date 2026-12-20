@@ -10,7 +10,9 @@
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 70%,transparent) 0%,color-mix(in srgb,var(--bg) 62%,transparent) 40%,color-mix(in srgb,var(--bg) 30%,transparent) 62%,transparent 80%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
 @media (max-width:1100px){.hero::after{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 96%,transparent) 0%,color-mix(in srgb,var(--bg) 94%,transparent) 72%,color-mix(in srgb,var(--bg) 70%,transparent) 88%,transparent 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}}
-.hero-h{display:block;font-weight:inherit;--rf:var(--t-name)}
+/* .hero-head takes over what the h1 used to give the name and role: its em size and the type it inherited. The h1 keeps only the real text. */
+.hero-head{display:block;font-family:var(--display);font-size:2em;font-weight:inherit;line-height:1.04;letter-spacing:-0.01em;text-wrap:balance;--rf:var(--t-name)}
+.hero-h{display:block;font-weight:inherit;font-size:inherit}
 .hi{display:block;font:600 var(--t-sub)/1.2 var(--display);color:var(--hero-ink);letter-spacing:-0.005em}
 .role{display:block;min-height:.92em;font:800 var(--rf)/.92 var(--display);letter-spacing:-0.0225em;color:var(--accent)}
 .tt{display:block;width:min(100%,calc(var(--rf) * 5.6005));height:auto;overflow:visible;margin:.08em 0 .02em}
@@ -34,6 +36,7 @@
 /* ---------- work: panels that stack as you scroll; the one underneath shrinks back ---------- */
 .work{padding:var(--sec) var(--gut) 0;max-width:calc(var(--maxw) + 2 * var(--gut));margin-inline:auto}
 .stack{display:grid;gap:14vh;padding-bottom:10vh}
+.grp-h{margin:0 0 -6vh;font:600 var(--fs-l)/1.2 var(--display);color:var(--muted)}
 @media (max-width:899px){.stack{gap:14vh}}
 .pj{--bgc:#0B0B0A;--ink2:#F5F2EA;--acc:#D4FF3F;position:sticky;top:calc(80px + var(--i) * 16px);height:min(76vh,720px);min-height:520px;scroll-margin-top:90px}
 .pj-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);height:100%;border-radius:36px;overflow:hidden;background:var(--bgc);color:var(--ink2);text-decoration:none;
@@ -41,7 +44,7 @@
 .pj-in:hover{box-shadow:0 -20px 60px -30px rgba(0,0,0,.6),0 0 0 2px var(--acc)}
 .pj-text{display:flex;flex-direction:column;justify-content:flex-end;gap:16px;position:relative;padding:clamp(24px,4vw,64px)}
 .pj-meta{position:absolute;top:clamp(24px,4vw,64px);left:clamp(24px,4vw,64px);font-size:14px;opacity:.8}
-.pj h3{font:700 var(--t-title)/1.05 var(--display);letter-spacing:-0.015em}
+.pj h3,.pj h4{font:700 var(--t-title)/1.05 var(--display);letter-spacing:-0.015em}
 .pj-role{font-weight:600;font-size:var(--fs-b);color:var(--acc)}
 .pj-live{font-size:var(--fs-s);opacity:.85}
 .pj-text p:not(.pj-meta){max-width:40ch;font-size:var(--t-body);line-height:1.6;color:color-mix(in srgb,var(--ink2) 88%,var(--bgc))}

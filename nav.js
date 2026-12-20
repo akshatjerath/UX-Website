@@ -62,7 +62,7 @@
     addEventListener("resize", () => moveTo(rest, false));
   }
 
-  const PAGES = [["Home", "index.html"], ["Ankur", "ankur.html"], ["Angry Toast", "angry-toast.html"], ["Critical Design", "critical-design.html"], ["SAVVY", "savvy.html"], ["Greggs 2050", "greggs.html"], ["ORRIRI 2030", "orirri.html"], ["About", "index.html#about"], ["Contact", "index.html#contact"]];
+  const PAGES = [["Home", "index.html"], ["Ankur", "ankur.html"], ["SAVVY", "savvy.html"], ["Angry Toast", "angry-toast.html"], ["Critical Design", "critical-design.html"], ["Greggs 2050", "greggs.html"], ["ORRIRI 2030", "orirri.html"], ["About", "index.html#about"], ["Contact", "index.html#contact"]];
   const SOCIAL = [["LinkedIn", "https://www.linkedin.com/in/akshat-jerath/"], ["Email", "mailto:akshatjeratth@gmail.com"]];
   const island = document.getElementById("island");
   if (!island) return;
@@ -98,11 +98,14 @@
   matchMedia("(min-width:721px)").addEventListener("change", e => { if (e.matches && m.classList.contains("open")) set(false); });
 
   // Hide the pill when scrolling down, show it when scrolling up, so it never covers headings or text. It stays while the menu is open or focus is inside it.
-  let ly = scrollY;
+  // It also comes back when scrolling stops and at the bottom of the page, so a long stack of cards never leaves it hidden.
+  let ly = scrollY, idle = 0;
   addEventListener("scroll", () => {
     const y = scrollY;
+    clearTimeout(idle); idle = setTimeout(() => island.classList.remove("away"), 600);
     if (island.classList.contains("sm-on") || island.matches(":focus-within")) { island.classList.remove("away"); ly = y; return; }
-    if (y > ly + 4 && y > 160) island.classList.add("away"); else if (y < ly - 4 || y < 160) island.classList.remove("away");
+    if (innerHeight + y >= document.documentElement.scrollHeight - 4) island.classList.remove("away");
+    else if (y > ly + 4 && y > 160) island.classList.add("away"); else if (y < ly - 4 || y < 160) island.classList.remove("away");
     ly = y;
   }, {passive: true});
   island.addEventListener("focusin", () => island.classList.remove("away"));
